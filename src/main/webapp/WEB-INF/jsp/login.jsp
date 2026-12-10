@@ -1,684 +1,695 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ConnectHub — Sign In</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Log in | ConnectHub</title>
 
-  <!-- Prevent theme flicker & sync with index.jsp -->
-  <script>
-    (function () {
-      const savedTheme = localStorage.getItem('connecthub-theme');
-      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-      const theme = savedTheme || (prefersDark ? 'dark' : 'light');
-      document.documentElement.setAttribute('data-bs-theme', theme);
-    })();
-  </script>
+    <!-- Set theme before paint: no flash, synced with index.jsp -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem('connecthub-theme'); } catch (e) {}
+            if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+        /* ---------- Tokens (ConnectHub Indigo / Slate Palette) ---------- */
+        :root {
+            --bg: #eef2f9;
+            --surface: #f4f7fc;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #5b6b82;
+            --line: #d4deec;
+            --dot: #c5d1e3;
+            --brand: #4f46e5;
+            --brand-hover: #4338ca;
+            --on-brand: #ffffff;
+            --accent2: #8b5cf6;
+            --danger: #b42318;
+            --danger-bg: #fdecea;
+            --info: #4338ca;
+            --info-bg: rgba(79, 70, 229, 0.08);
+            --sh-dark: rgba(140, 156, 184, .45);
+            --sh-light: #ffffff;
+            --focus: #4f46e5;
+            --radius: 14px;
+        }
+        [data-theme="dark"] {
+            --bg: #09090b;
+            --surface: #111116;
+            --card: #16161d;
+            --text: #fafafa;
+            --muted: #a1a1aa;
+            --line: #23232d;
+            --dot: #23232e;
+            --brand: #6366f1;
+            --brand-hover: #818cf8;
+            --on-brand: #ffffff;
+            --accent2: #a855f7;
+            --danger: #ffb4ab;
+            --danger-bg: #3a1c1a;
+            --info: #a5b4fc;
+            --info-bg: rgba(99, 102, 241, 0.14);
+            --sh-dark: rgba(0, 0, 0, .65);
+            --sh-light: rgba(255, 255, 255, .04);
+            --focus: #6366f1;
+        }
 
-  <!-- Bootstrap 5.3 & Bootstrap Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+        /* ---------- Base ---------- */
+        *, *::before, *::after { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+            color: var(--text);
+            font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.5;
+            transition: background-color .25s ease, color .25s ease;
+        }
+        a { color: var(--brand); text-underline-offset: 3px; }
+        a:hover { color: var(--brand-hover); }
+        :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+        [hidden] { display: none !important; }
 
-  <style>
-    /* =========================================
-       THEME TOKENS
-    ========================================= */
-    :root,
-    [data-bs-theme="light"] {
-      --bg-canvas: #F8FAFC;
-      --bg-surface: #FFFFFF;
-      --bg-subtle: #F1F5F9;
-      --bg-elevated: #E2E8F0;
-      --border-hairline: rgba(15, 23, 42, 0.08);
-      --border-strong: rgba(15, 23, 42, 0.16);
-      --accent: #4F46E5;
-      --accent-hover: #4338CA;
-      --accent-soft: rgba(79, 70, 229, 0.09);
-      --accent-border: rgba(79, 70, 229, 0.20);
-      --accent-text: #4F46E5;
-      --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --shadow-card: 0 20px 50px -12px rgba(15, 23, 42, 0.10), 0 4px 16px -4px rgba(15, 23, 42, 0.04);
-      --bg-glow: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(79, 70, 229, 0.10), transparent 70%);
-      --bubble-tint: rgba(79, 70, 229, 0.06);
-      --bubble-stroke: rgba(79, 70, 229, 0.12);
-      --error-bg: rgba(239, 68, 68, 0.08);
-      --error-border: rgba(239, 68, 68, 0.24);
-      --error-text: #DC2626;
-      --info-bg: rgba(79, 70, 229, 0.07);
-      --info-border: rgba(79, 70, 229, 0.20);
-    }
+        /* ---------- Top bar ---------- */
+        .topbar {
+            height: 68px;
+            padding: 0 clamp(20px, 4vw, 40px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            border-bottom: 1px solid var(--line);
+            flex-shrink: 0;
+        }
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 19px;
+            letter-spacing: -.02em;
+        }
+        .logo:hover { color: var(--text); }
+        .logo svg { display: block; filter: drop-shadow(3px 3px 6px var(--sh-dark)) drop-shadow(-2px -2px 5px var(--sh-light)); }
+        .logo b { color: var(--brand); font-weight: 700; }
 
-    [data-bs-theme="dark"] {
-      --bg-canvas: #09090B;
-      --bg-surface: #111115;
-      --bg-subtle: #18181E;
-      --bg-elevated: #23232C;
-      --border-hairline: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --accent: #6366F1;
-      --accent-hover: #4F46E5;
-      --accent-soft: rgba(99, 102, 241, 0.15);
-      --accent-border: rgba(99, 102, 241, 0.28);
-      --accent-text: #A5B4FC;
-      --text-primary: #FAFAFA;
-      --text-secondary: #A1A1AA;
-      --text-muted: #71717A;
-      --shadow-card: 0 24px 60px rgba(0, 0, 0, 0.65);
-      --bg-glow: radial-gradient(ellipse 75% 55% at 50% 0%, rgba(99, 102, 241, 0.16), transparent 70%);
-      --bubble-tint: rgba(99, 102, 241, 0.08);
-      --bubble-stroke: rgba(99, 102, 241, 0.16);
-      --error-bg: rgba(239, 68, 68, 0.12);
-      --error-border: rgba(239, 68, 68, 0.30);
-      --error-text: #FCA5A5;
-      --info-bg: rgba(99, 102, 241, 0.12);
-      --info-border: rgba(99, 102, 241, 0.28);
-    }
+        .nav { display: flex; align-items: center; gap: 6px; }
+        .nav-link {
+            padding: 8px 14px;
+            border-radius: 10px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color .15s ease;
+        }
+        .nav-link:hover { color: var(--text); }
+        .nav-link[aria-current="page"] { color: var(--text); font-weight: 600; }
+        .nav-sep { width: 1px; height: 22px; background: var(--line); margin: 0 10px; }
 
-    /* =========================================
-       BASE & VIEWPORT LAYOUT
-    ========================================= */
-    * {
-      box-sizing: border-box;
-    }
+        .nav-cta {
+            margin-left: 6px;
+            height: 40px;
+            padding: 0 20px;
+            display: inline-flex; align-items: center;
+            border-radius: 999px;
+            background: var(--brand);
+            color: var(--on-brand);
+            font-size: 14px; font-weight: 600;
+            text-decoration: none;
+            box-shadow: 3px 3px 8px var(--sh-dark), -3px -3px 8px var(--sh-light);
+            transition: background-color .15s ease, transform .12s ease;
+        }
+        .nav-cta:hover { background: var(--brand-hover); color: var(--on-brand); }
+        .nav-cta:active { transform: translateY(1px); }
 
-    html, body {
-      height: 100%;
-      margin: 0;
-    }
+        .icon-btn {
+            width: 38px; height: 38px;
+            border: 0; border-radius: 50%;
+            display: grid; place-items: center;
+            cursor: pointer;
+            background: var(--bg);
+            color: var(--text);
+            box-shadow: 3px 3px 7px var(--sh-dark), -3px -3px 7px var(--sh-light);
+            transition: box-shadow .15s ease;
+            margin-left: 8px;
+        }
+        .icon-btn:active { box-shadow: inset 2px 2px 5px var(--sh-dark), inset -2px -2px 5px var(--sh-light); }
+        .icon-btn .sun { display: none; }
+        [data-theme="dark"] .icon-btn .sun { display: block; }
+        [data-theme="dark"] .icon-btn .moon { display: none; }
 
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
-      background-image: var(--bg-glow);
-      color: var(--text-primary);
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
+        /* ---------- Layout ---------- */
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: minmax(340px, 1fr) 1.25fr;
+        }
+        .form-col {
+            padding: clamp(28px, 6vh, 68px) clamp(20px, 4vw, 48px) 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .form-wrap { width: 100%; max-width: 460px; }
 
-    h1, .brand-name {
-      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-      letter-spacing: -0.025em;
-    }
+        h1 {
+            margin: 0 0 8px;
+            font-size: clamp(28px, 3.4vw, 36px);
+            font-weight: 700;
+            letter-spacing: -.025em;
+            line-height: 1.15;
+        }
+        .sub { margin: 0 0 28px; color: var(--muted); }
 
-    /* Subtle Messaging Background Motifs */
-    .chat-bg-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
+        .rule { border: 0; border-top: 1px solid var(--line); margin: 24px 0; }
 
-    .bg-bubble {
-      position: absolute;
-      color: var(--bubble-tint);
-      stroke: var(--bubble-stroke);
-    }
+        /* ---------- Form ---------- */
+        .field { margin-bottom: 18px; }
+        label.lbl { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 8px; }
 
-    .bg-bubble-left {
-      top: 14%;
-      left: 6%;
-      width: 140px;
-      height: 140px;
-      transform: rotate(-8deg);
-    }
+        .input {
+            width: 100%;
+            height: 50px;
+            padding: 0 16px;
+            font: inherit;
+            color: var(--text);
+            background: var(--bg);
+            border: 1px solid transparent;
+            border-radius: var(--radius);
+            box-shadow: inset 3px 3px 7px var(--sh-dark), inset -3px -3px 7px var(--sh-light);
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+        .input::placeholder { color: var(--muted); opacity: .7; }
+        .input:focus { outline: none; border-color: var(--focus); }
+        .input.is-invalid { border-color: var(--danger); }
+        .input:-webkit-autofill {
+            -webkit-text-fill-color: var(--text);
+            transition: background-color 9999s ease-out;
+        }
 
-    .bg-bubble-right {
-      bottom: 12%;
-      right: 7%;
-      width: 170px;
-      height: 170px;
-      transform: rotate(10deg);
-    }
+        .pw-wrap { position: relative; }
+        .pw-wrap .input { padding-right: 48px; }
+        .pw-toggle {
+            position: absolute; right: 6px; top: 6px;
+            width: 38px; height: 38px;
+            border: 0; background: transparent;
+            color: var(--muted);
+            border-radius: 10px;
+            cursor: pointer;
+            display: grid; place-items: center;
+        }
+        .pw-toggle:hover { color: var(--text); }
 
-    @media (max-width: 767px) {
-      .bg-bubble-left { width: 90px; height: 90px; left: -10px; top: 10%; }
-      .bg-bubble-right { width: 110px; height: 110px; right: -15px; bottom: 8%; }
-    }
+        .btn {
+            width: 100%;
+            height: 52px;
+            padding: 0 18px;
+            display: flex; align-items: center; justify-content: space-between;
+            font: inherit; font-weight: 600;
+            border: 0; border-radius: var(--radius);
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform .12s ease, box-shadow .15s ease, background-color .15s ease;
+        }
+        .btn-primary {
+            background: var(--brand);
+            color: var(--on-brand);
+            box-shadow: 4px 4px 10px var(--sh-dark), -4px -4px 10px var(--sh-light);
+        }
+        .btn-primary:hover { background: var(--brand-hover); color: var(--on-brand); }
+        .btn-primary:active { transform: translateY(1px); box-shadow: 2px 2px 5px var(--sh-dark), -2px -2px 5px var(--sh-light); }
+        .btn-primary[aria-busy="true"] { opacity: .8; pointer-events: none; }
 
-    /* =========================================
-       TOP BAR
-    ========================================= */
-    .top-bar {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      padding: 1rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
-    }
+        .btn-alt {
+            background: var(--bg);
+            color: var(--text);
+            box-shadow: 4px 4px 10px var(--sh-dark), -4px -4px 10px var(--sh-light);
+        }
+        .btn-alt:hover { color: var(--text); }
+        .btn-alt:active { box-shadow: inset 2px 2px 6px var(--sh-dark), inset -2px -2px 6px var(--sh-light); }
+        .btn-alt span { display: inline-flex; align-items: center; gap: 12px; }
 
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      color: var(--text-primary);
-      font-weight: 700;
-      font-size: 1.05rem;
-    }
+        .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 20px 0 0; font-size: 14px; }
+        .check { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; color: var(--text); }
+        .check input {
+            appearance: none; -webkit-appearance: none;
+            width: 20px; height: 20px; margin: 0;
+            border-radius: 6px;
+            background: var(--bg);
+            box-shadow: inset 2px 2px 4px var(--sh-dark), inset -2px -2px 4px var(--sh-light);
+            display: grid; place-items: center;
+            cursor: pointer;
+        }
+        .check input::after {
+            content: "";
+            width: 10px; height: 6px;
+            border-left: 2px solid var(--on-brand);
+            border-bottom: 2px solid var(--on-brand);
+            transform: rotate(-45deg) translate(1px, -1px) scale(0);
+            transition: transform .12s ease;
+        }
+        .check input:checked { background: var(--brand); box-shadow: none; }
+        .check input:checked::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
 
-    .brand-icon {
-      width: 32px;
-      height: 32px;
-      background: var(--accent);
-      color: #fff;
-      border-radius: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.92rem;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
-    }
+        .small-title { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+        .stack { display: grid; gap: 14px; }
 
-    .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      border: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      text-decoration: none;
-      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-    }
+        .alert {
+            display: flex; gap: 10px; align-items: flex-start;
+            margin-bottom: 20px; padding: 12px 14px;
+            border-radius: var(--radius);
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 14px; font-weight: 500;
+        }
+        .alert.info {
+            background: var(--info-bg);
+            color: var(--info);
+        }
+        .alert svg { flex: none; margin-top: 2px; }
 
-    .icon-btn:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
+        .foot-links { font-size: 14px; color: var(--muted); margin: 0; }
 
-    [data-bs-theme="light"] .icon-sun { display: none; }
-    [data-bs-theme="dark"] .icon-moon { display: none; }
+        /* ---------- Art panel (ConnectHub Messaging Graph) ---------- */
+        .art-col { padding: 16px 16px 16px 0; display: flex; }
+        .art {
+            flex: 1;
+            border-radius: 28px;
+            background: var(--surface);
+            box-shadow: inset 5px 5px 12px var(--sh-dark), inset -5px -5px 12px var(--sh-light);
+            overflow: hidden;
+            min-height: 420px;
+        }
+        .art svg { width: 100%; height: 100%; display: block; }
+        .art .ln { stroke: var(--line); fill: none; stroke-width: 1.5; }
+        .art .dotfill { fill: var(--dot); }
+        .art .node { fill: var(--brand); }
+        .art .node2 { fill: var(--accent2); }
+        .art .soft { fill: var(--bg); filter: drop-shadow(5px 5px 8px var(--sh-dark)) drop-shadow(-5px -5px 8px var(--sh-light)); }
+        .art .ring { fill: none; stroke: var(--brand); stroke-width: 1.2; opacity: .45; }
+        .art .bar { fill: var(--brand); opacity: .85; }
+        .art .trail-a { stop-color: var(--accent2); stop-opacity: .35; }
+        .art .trail-b { stop-color: var(--accent2); stop-opacity: 0; }
+        .art .bubble-fill { fill: var(--card); filter: drop-shadow(4px 4px 10px var(--sh-dark)) drop-shadow(-3px -3px 8px var(--sh-light)); }
+        .art .bubble-line { fill: var(--line); }
 
-    /* =========================================
-       CENTERED AUTH CARD
-    ========================================= */
-    .auth-stage {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-    }
+        /* ---------- Footer (full-width dark bar) ---------- */
+        .site-footer {
+            background: #141418;
+            color: #d4d4d8;
+            border-top: 1px solid #27272a;
+            flex-shrink: 0;
+        }
+        .site-footer-in {
+            min-height: 54px;
+            padding: 12px clamp(20px, 4vw, 50px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px 28px;
+            font-size: 14px;
+        }
+        .site-footer nav { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+        .site-footer a { color: #d4d4d8; text-decoration: none; }
+        .site-footer a:hover { color: #ffffff; text-decoration: underline; }
+        .site-footer a:focus-visible { outline-color: #818cf8; }
+        .site-footer .powered { color: #a1a1aa; }
+        .site-footer .powered b { color: #ffffff; font-weight: 600; }
 
-    .auth-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: 20px;
-      padding: 2rem 1.85rem;
-      box-shadow: var(--shadow-card);
-    }
+        /* ---------- Responsive ---------- */
+        @media (max-width: 900px) {
+            main { grid-template-columns: 1fr; }
+            .art-col { display: none; }
+            .form-col { justify-content: center; }
+        }
+        @media (max-width: 760px) {
+            .nav-link, .nav-sep { display: none; }
+        }
+        @media (max-width: 520px) {
+            .site-footer-in { flex-direction: column; align-items: flex-start; }
+        }
 
-    .chat-badge-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .chat-illustration-chip {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      border: 1px solid var(--accent-border);
-      color: var(--accent-text);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
-    }
-
-    .auth-title {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin: 0;
-      color: var(--text-primary);
-    }
-
-    .auth-subtitle {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      margin: 0.15rem 0 0;
-    }
-
-    /* Alerts */
-    .auth-alert {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      border-radius: 11px;
-      padding: 0.7rem 0.9rem;
-      font-size: 0.84rem;
-      font-weight: 500;
-      margin-bottom: 1rem;
-    }
-
-    .auth-error {
-      background: var(--error-bg);
-      border: 1px solid var(--error-border);
-      color: var(--error-text);
-    }
-
-    .auth-info {
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      color: var(--text-secondary);
-    }
-
-    /* Form Controls */
-    .form-label-custom {
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 0.35rem;
-    }
-
-    .input-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-icon-left {
-      position: absolute;
-      left: 13px;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      pointer-events: none;
-    }
-
-    .auth-input {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-hairline);
-      border-radius: 11px;
-      color: var(--text-primary);
-      padding: 0.65rem 0.85rem 0.65rem 2.4rem;
-      font-size: 0.9rem;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
-    }
-
-    .auth-input::placeholder {
-      color: var(--text-muted);
-    }
-
-    .auth-input:focus {
-      background-color: var(--bg-surface);
-      border-color: var(--accent);
-      color: var(--text-primary);
-      box-shadow: 0 0 0 3px var(--accent-soft);
-      outline: none;
-    }
-
-    .auth-input.is-invalid {
-      border-color: var(--error-text);
-      background-image: none;
-    }
-
-    .input-wrapper:has(.is-invalid) + .invalid-feedback {
-      display: block;
-    }
-
-    .password-toggle-btn {
-      position: absolute;
-      right: 10px;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 4px 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .password-toggle-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .form-check-input:checked {
-      background-color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    .form-check-input:focus {
-      box-shadow: 0 0 0 3px var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .remember-label {
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .auth-link {
-      color: var(--accent-text);
-      font-size: 0.83rem;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .auth-link:hover {
-      text-decoration: underline;
-    }
-
-    .btn-auth-submit {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 11px;
-      padding: 0.72rem 1rem;
-      font-weight: 600;
-      font-size: 0.92rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
-      transition: background-color 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn-auth-submit:hover:not(:disabled) {
-      background: var(--accent-hover);
-      color: #fff;
-      transform: translateY(-1px);
-    }
-
-    .btn-auth-submit:disabled {
-      opacity: 0.78;
-      cursor: not-allowed;
-    }
-
-    .auth-footer-note {
-      text-align: center;
-      margin-top: 1.25rem;
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--border-hairline);
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-    }
-
-    .bottom-note {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      padding: 0.75rem 1rem;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    @media (max-width: 480px) {
-      .top-bar { padding: 0.85rem 1rem; }
-      .auth-card { padding: 1.65rem 1.3rem; border-radius: 16px; }
-    }
-  </style>
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+            .travel { display: none; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Subtle Messaging-Themed Background -->
-  <div class="chat-bg-layer" aria-hidden="true">
-    <svg class="bg-bubble bg-bubble-left" viewBox="0 0 120 120" fill="currentColor">
-      <path d="M20 26C20 18.268 26.268 12 34 12H86C93.732 12 100 18.268 100 26V66C100 73.732 93.732 80 86 80H46L26 98V80H34C26.268 80 20 73.732 20 66V26Z" stroke-width="2" />
-    </svg>
-    <svg class="bg-bubble bg-bubble-right" viewBox="0 0 120 120" fill="currentColor">
-      <path d="M100 30C100 22.268 93.732 16 86 16H34C26.268 16 20 22.268 20 30V70C20 77.732 26.268 84 34 84H74L94 102V84H86C93.732 84 100 77.732 100 70V30Z" stroke-width="2" />
-    </svg>
-  </div>
+    <header class="topbar">
+        <a class="logo" href="${pageContext.request.contextPath}/" aria-label="ConnectHub home">
+            <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+                <defs>
+                    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#818cf8"/>
+                        <stop offset="1" stop-color="#4338ca"/>
+                    </linearGradient>
+                </defs>
+                <rect width="40" height="40" rx="11" fill="url(#lg)"/>
+                <path d="M11 14.5C11 12.567 12.567 11 14.5 11h11c1.933 0 3.5 1.567 3.5 3.5v8c0 1.933-1.567 3.5-3.5 3.5H18l-5 4v-4h1.5C12.567 26 11 24.433 11 22.5v-8z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+                <circle cx="16.5" cy="18.5" r="1.7" fill="#fff"/>
+                <circle cx="20.5" cy="18.5" r="1.7" fill="#fff"/>
+                <circle cx="24.5" cy="18.5" r="1.7" fill="#c4b5fd"/>
+            </svg>
+            <span>Connect<b>Hub</b></span>
+        </a>
 
-  <!-- Minimal Top Bar -->
-  <header class="top-bar">
-    <a class="brand-link" href="${pageContext.request.contextPath}/">
-      <span class="brand-icon"><i class="bi bi-chat-square-text-fill"></i></span>
-      <span class="brand-name">ConnectHub</span>
-    </a>
-
-    <div class="d-flex align-items-center gap-2">
-      <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Switch theme">
-        <i class="bi bi-moon-stars-fill icon-moon"></i>
-        <i class="bi bi-sun-fill icon-sun"></i>
-      </button>
-      <a href="${pageContext.request.contextPath}/" class="icon-btn" aria-label="Back to home" title="Home">
-        <i class="bi bi-house"></i>
-      </a>
-    </div>
-  </header>
-
-  <!-- Centered Login Card -->
-  <main class="auth-stage">
-    <section class="auth-card">
-      <div class="chat-badge-header">
-        <div class="chat-illustration-chip" aria-hidden="true">
-          <i class="bi bi-chat-dots-fill"></i>
-        </div>
-        <div>
-          <h1 class="auth-title">Welcome back</h1>
-          <p class="auth-subtitle">Sign in to your real-time workspace</p>
-        </div>
-      </div>
-
-      <!-- Backend Authentication Error -->
-      <c:if test="${not empty loginError}">
-        <div class="auth-alert auth-error" role="alert" id="backendErrorAlert">
-          <i class="bi bi-exclamation-circle-fill mt-1"></i>
-          <span><c:out value="${loginError}" /></span>
-        </div>
-      </c:if>
-
-      <!-- Client Validation / Forgot Password Notice -->
-      <div class="auth-alert auth-error d-none" role="alert" id="clientErrorAlert">
-        <i class="bi bi-exclamation-triangle-fill mt-1"></i>
-        <span id="clientErrorText"></span>
-      </div>
-
-      <div class="auth-alert auth-info d-none" role="status" id="forgotPasswordAlert">
-        <i class="bi bi-info-circle-fill mt-1" style="color: var(--accent-text);"></i>
-        <span>Please contact your workspace administrator to reset your password.</span>
-      </div>
-
-      <form id="loginForm" action="${pageContext.request.contextPath}/login" method="post" novalidate>
-        <div class="mb-3">
-          <label class="form-label form-label-custom" for="loginEmail">Email Address</label>
-          <div class="input-wrapper">
-            <i class="bi bi-envelope input-icon-left"></i>
-            <input
-              id="loginEmail"
-              class="form-control auth-input"
-              type="email"
-              name="email"
-              placeholder="you@example.com"
-              autocomplete="email"
-              required
-            />
-          </div>
-          <div class="invalid-feedback" id="emailFeedback">Please enter a valid email address.</div>
-        </div>
-
-        <div class="mb-3">
-          <div class="d-flex justify-content-between align-items-center mb-1">
-            <label class="form-label form-label-custom mb-0" for="loginPassword">Password</label>
-            <a href="#forgot-password" id="forgotPasswordLink" class="auth-link">Forgot password?</a>
-          </div>
-          <div class="input-wrapper">
-            <i class="bi bi-lock input-icon-left"></i>
-            <input
-              id="loginPassword"
-              class="form-control auth-input pe-5"
-              type="password"
-              name="password"
-              placeholder="Enter your password"
-              autocomplete="current-password"
-              required
-            />
-            <button type="button" id="togglePassword" class="password-toggle-btn" aria-label="Show password" title="Show or hide password">
-              <i class="bi bi-eye" id="togglePasswordIcon"></i>
+        <div class="nav">
+            <a class="nav-link" href="${pageContext.request.contextPath}/">Home</a>
+            <a class="nav-link" href="${pageContext.request.contextPath}/#features">Features</a>
+            <a class="nav-link" href="${pageContext.request.contextPath}/chat">Workspace</a>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <a class="nav-link" href="${pageContext.request.contextPath}/login" aria-current="page">Log in</a>
+            <a class="nav-cta" href="${pageContext.request.contextPath}/register">Sign up</a>
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode">
+                <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
             </button>
-          </div>
-          <div class="invalid-feedback" id="passwordFeedback">Please enter your password.</div>
         </div>
+    </header>
 
-        <div class="d-flex align-items-center justify-content-between mb-4">
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="rememberMe" />
-            <label class="form-check-label remember-label" for="rememberMe">Remember me</label>
-          </div>
+    <main>
+        <!-- ================= FORM ================= -->
+        <section class="form-col">
+            <div class="form-wrap">
+                <h1>Log in to ConnectHub</h1>
+                <p class="sub">Don’t have an account? <a href="${pageContext.request.contextPath}/register">Create an account</a></p>
+
+                <hr class="rule" style="margin-top:0">
+
+                <c:if test="${not empty loginError}">
+                    <div class="alert" role="alert" id="backend-error">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                        <span><c:out value="${loginError}" /></span>
+                    </div>
+                </c:if>
+
+                <div class="alert" role="alert" id="client-error" hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                    <span id="client-error-text"></span>
+                </div>
+
+                <div class="alert info" role="status" id="help-notice" hidden>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <span>Please contact your ConnectHub workspace administrator if you need a password reset.</span>
+                </div>
+
+                <form id="login-form" action="${pageContext.request.contextPath}/login" method="POST" novalidate>
+                    <div class="field">
+                        <label class="lbl" for="login-user">Email address</label>
+                        <input class="input" type="email" id="login-user" name="email"
+                               placeholder="you@example.com"
+                               autocomplete="email" autocapitalize="none" spellcheck="false"
+                               required autofocus>
+                    </div>
+
+                    <div class="field" id="pw-field" <c:if test="${empty loginError}">hidden</c:if>>
+                        <label class="lbl" for="login-pass">Password</label>
+                        <div class="pw-wrap">
+                            <input class="input" type="password" id="login-pass" name="password"
+                                   placeholder="Enter your password"
+                                   autocomplete="current-password" required
+                                   <c:if test="${empty loginError}">disabled</c:if>>
+                            <button class="pw-toggle" id="pw-toggle" type="button" aria-label="Show password">
+                                <svg id="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg id="eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <span id="btn-label"><c:choose><c:when test="${not empty loginError}">Log in</c:when><c:otherwise>Continue</c:otherwise></c:choose></span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </button>
+
+                    <div class="row">
+                        <label class="check">
+                            <input type="checkbox" id="remember-me">
+                            Remember me
+                        </label>
+                        <a href="#help" id="forgot-link">Forgot password?</a>
+                    </div>
+                </form>
+
+                <hr class="rule">
+
+                <p class="small-title">Quick navigation</p>
+                <div class="stack">
+                    <a class="btn btn-alt" href="${pageContext.request.contextPath}/register">
+                        <span>Create a new ConnectHub account</span>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ART ================= -->
+        <aside class="art-col" aria-hidden="true">
+            <div class="art">
+                <svg viewBox="0 0 800 720" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <circle cx="20" cy="20" r="1.8" class="dotfill"/>
+                        </pattern>
+                        <linearGradient id="trail" x1="0" x2="1">
+                            <stop offset="0" class="trail-a"/>
+                            <stop offset="1" class="trail-b"/>
+                        </linearGradient>
+                    </defs>
+
+                    <rect width="800" height="720" fill="url(#dots)"/>
+
+                    <!-- vertical message rails -->
+                    <line class="ln" x1="160" y1="0" x2="160" y2="400"/>
+                    <line class="ln" x1="380" y1="260" x2="380" y2="720"/>
+                    <line class="ln" x1="600" y1="0" x2="600" y2="720"/>
+
+                    <!-- flowing real-time message route -->
+                    <path id="route" class="ln" d="M160 90 V400 A110 110 0 0 0 380 400 V260 A110 110 0 0 1 600 260 V640"/>
+
+                    <!-- soft neumorphic discs -->
+                    <circle class="soft" cx="600" cy="170" r="64"/>
+                    <circle class="soft" cx="380" cy="520" r="28"/>
+                    <circle class="soft" cx="160" cy="560" r="22"/>
+
+                    <!-- floating chat bubble cards -->
+                    <g>
+                        <rect class="bubble-fill" x="190" y="138" width="164" height="58" rx="16"/>
+                        <rect class="bubble-line" x="210" y="156" width="96" height="8" rx="4"/>
+                        <rect class="bubble-line" x="210" y="172" width="64" height="8" rx="4"/>
+                    </g>
+
+                    <g>
+                        <rect class="bubble-fill" x="415" y="458" width="164" height="58" rx="16"/>
+                        <rect class="bubble-line" x="435" y="476" width="106" height="8" rx="4"/>
+                        <rect class="bubble-line" x="435" y="492" width="72" height="8" rx="4"/>
+                    </g>
+
+                    <!-- message capsules -->
+                    <rect x="160" y="226" width="150" height="22" rx="11" fill="url(#trail)"/>
+                    <circle class="node2" cx="296" cy="237" r="11"/>
+                    <circle class="node2" cx="310" cy="237" r="11" opacity=".7"/>
+
+                    <rect x="380" y="576" width="130" height="22" rx="11" fill="url(#trail)"/>
+                    <circle class="node2" cx="496" cy="587" r="11"/>
+                    <circle class="node2" cx="510" cy="587" r="11" opacity=".7"/>
+
+                    <!-- nodes -->
+                    <g class="node">
+                        <rect x="150" y="226" width="22" height="22" rx="5" transform="rotate(45 161 237)"/>
+                        <rect x="366" y="576" width="22" height="22" rx="5" transform="rotate(45 377 587)"/>
+                        <rect x="560" y="330" width="40" height="40" rx="8" transform="rotate(45 580 350)" opacity=".85"/>
+                        <rect x="610" y="334" width="32" height="32" rx="6" transform="rotate(45 626 350)"/>
+                    </g>
+
+                    <!-- stacked presence dots -->
+                    <g class="node">
+                        <circle cx="600" cy="48" r="8"/>
+                        <circle cx="600" cy="78" r="7" opacity=".75"/>
+                        <circle cx="600" cy="106" r="6" opacity=".5"/>
+                        <circle cx="160" cy="470" r="8"/>
+                        <circle cx="160" cy="498" r="7" opacity=".75"/>
+                    </g>
+
+                    <!-- rings -->
+                    <circle class="ring" cx="380" cy="420" r="14"/>
+                    <circle class="node" cx="380" cy="420" r="5"/>
+                    <circle class="ring" cx="600" cy="600" r="14"/>
+                    <circle class="node" cx="600" cy="600" r="5"/>
+
+                    <!-- vertical bar -->
+                    <rect class="bar" x="720" y="150" width="9" height="110" rx="4.5"/>
+
+                    <!-- quiet moving message packet -->
+                    <circle class="travel node2" r="6">
+                        <animateMotion dur="10s" repeatCount="indefinite" rotate="auto">
+                            <mpath href="#route"/>
+                        </animateMotion>
+                    </circle>
+                </svg>
+            </div>
+        </aside>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="site-footer">
+        <div class="site-footer-in">
+            <nav aria-label="Footer">
+                <a href="${pageContext.request.contextPath}/">Home</a>
+                <a href="${pageContext.request.contextPath}/#features">Features</a>
+                <a href="${pageContext.request.contextPath}/chat">Workspace</a>
+                <a href="${pageContext.request.contextPath}/register">Create Account</a>
+            </nav>
+            <span class="powered">Powered by <b>ConnectHub Secure Login</b></span>
         </div>
+    </footer>
 
-        <button type="submit" id="submitBtn" class="btn btn-auth-submit w-100">
-          <span id="submitBtnText">Sign In</span>
-          <span id="submitSpinner" class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-        </button>
-      </form>
+    <script>
+        (function () {
+            var root = document.documentElement;
+            var hasError = <c:choose><c:when test="${not empty loginError}">true</c:when><c:otherwise>false</c:otherwise></c:choose>;
 
-      <div class="auth-footer-note">
-        New to ConnectHub?
-        <a href="${pageContext.request.contextPath}/register" class="auth-link">Create an account</a>
-      </div>
-    </section>
-  </main>
+            // ---- Theme toggle (synced with index.jsp via connecthub-theme) ----
+            document.getElementById('theme-toggle').addEventListener('click', function () {
+                var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                root.setAttribute('data-theme', next);
+                try { localStorage.setItem('connecthub-theme', next); } catch (e) {}
+            });
 
-  <footer class="bottom-note">
-    &copy; 2026 ConnectHub &middot; Real-time messaging
-  </footer>
+            // ---- Two-step login (email -> password), same single POST ----
+            var form        = document.getElementById('login-form');
+            var email       = document.getElementById('login-user');
+            var pwField     = document.getElementById('pw-field');
+            var pass        = document.getElementById('login-pass');
+            var btn         = document.getElementById('submit-btn');
+            var label       = document.getElementById('btn-label');
+            var remember    = document.getElementById('remember-me');
+            var clientErr   = document.getElementById('client-error');
+            var clientTxt   = document.getElementById('client-error-text');
+            var helpNotice  = document.getElementById('help-notice');
+            var step        = hasError ? 2 : 1;
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    (function () {
-      const themeToggleBtn = document.getElementById('themeToggle');
-      const loginForm = document.getElementById('loginForm');
-      const emailInput = document.getElementById('loginEmail');
-      const passwordInput = document.getElementById('loginPassword');
-      const rememberMe = document.getElementById('rememberMe');
-      const togglePasswordBtn = document.getElementById('togglePassword');
-      const togglePasswordIcon = document.getElementById('togglePasswordIcon');
-      const forgotPasswordLink = document.getElementById('forgotPasswordLink');
-      const forgotPasswordAlert = document.getElementById('forgotPasswordAlert');
-      const clientErrorAlert = document.getElementById('clientErrorAlert');
-      const clientErrorText = document.getElementById('clientErrorText');
-      const submitBtn = document.getElementById('submitBtn');
-      const submitBtnText = document.getElementById('submitBtnText');
-      const submitSpinner = document.getElementById('submitSpinner');
-      const hasBackendError = Boolean(document.getElementById('backendErrorAlert'));
+            // Restore email on failed login redirect or Remember Me
+            try {
+                var lastEmail = sessionStorage.getItem('connecthub-last-email');
+                var savedEmail = localStorage.getItem('connecthub-remembered-email');
+                if (hasError && lastEmail) {
+                    email.value = lastEmail;
+                } else if (savedEmail) {
+                    email.value = savedEmail;
+                    remember.checked = true;
+                }
+                sessionStorage.removeItem('connecthub-last-email');
+            } catch (e) {}
 
-      // 1. Theme toggle synced with localStorage
-      themeToggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-bs-theme');
-        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-bs-theme', nextTheme);
-        localStorage.setItem('connecthub-theme', nextTheme);
-      });
+            function showClientError(msg, targetInput) {
+                clientTxt.textContent = msg;
+                clientErr.hidden = false;
+                if (targetInput) {
+                    targetInput.classList.add('is-invalid');
+                    targetInput.focus();
+                }
+            }
 
-      // 2. Restore email on failed login redirect or if Remember Me was enabled
-      const rememberedEmail = localStorage.getItem('connecthub-remembered-email');
-      const lastAttemptedEmail = sessionStorage.getItem('connecthub-last-email');
+            [email, pass].forEach(function (inp) {
+                inp.addEventListener('input', function () {
+                    inp.classList.remove('is-invalid');
+                    clientErr.hidden = true;
+                });
+            });
 
-      if (hasBackendError && lastAttemptedEmail) {
-        emailInput.value = lastAttemptedEmail;
-      } else if (rememberedEmail) {
-        emailInput.value = rememberedEmail;
-        rememberMe.checked = true;
-      }
-      sessionStorage.removeItem('connecthub-last-email');
+            function showPassword() {
+                step = 2;
+                pwField.hidden = false;
+                pass.disabled = false;
+                label.textContent = 'Log in';
+                pass.focus();
+            }
 
-      // 3. Password visibility toggle
-      togglePasswordBtn.addEventListener('click', () => {
-        const isPassword = passwordInput.getAttribute('type') === 'password';
-        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
-        togglePasswordIcon.classList.toggle('bi-eye', !isPassword);
-        togglePasswordIcon.classList.toggle('bi-eye-slash', isPassword);
-        togglePasswordBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
-      });
+            var isSubmitting = false;
+            form.addEventListener('submit', function (e) {
+                if (isSubmitting) {
+                    e.preventDefault();
+                    return;
+                }
 
-      // 4. Forgot password notice
-      forgotPasswordLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        forgotPasswordAlert.classList.toggle('d-none');
-      });
+                var emailVal = email.value.trim();
+                if (!emailVal || !email.checkValidity()) {
+                    e.preventDefault();
+                    showClientError('Please enter a valid email address.', email);
+                    return;
+                }
 
-      // Clear invalid state as user types
-      [emailInput, passwordInput].forEach((input) => {
-        input.addEventListener('input', () => {
-          input.classList.remove('is-invalid');
-          clientErrorAlert.classList.add('d-none');
-        });
-      });
+                if (step === 1) {
+                    e.preventDefault();
+                    showPassword();
+                    return;
+                }
 
-      // 5. Client-side validation & double-submit prevention
-      let isSubmitting = false;
-      loginForm.addEventListener('submit', (e) => {
-        if (isSubmitting) {
-          e.preventDefault();
-          return;
-        }
+                if (pass.value.trim() === '') {
+                    e.preventDefault();
+                    showClientError('Please enter your password.', pass);
+                    return;
+                }
 
-        const emailVal = emailInput.value.trim();
-        const passwordVal = passwordInput.value;
-        let valid = true;
+                try {
+                    sessionStorage.setItem('connecthub-last-email', emailVal);
+                    if (remember.checked) {
+                        localStorage.setItem('connecthub-remembered-email', emailVal);
+                    } else {
+                        localStorage.removeItem('connecthub-remembered-email');
+                    }
+                } catch (err) {}
 
-        if (!emailVal || !emailInput.checkValidity()) {
-          emailInput.classList.add('is-invalid');
-          valid = false;
-        } else {
-          emailInput.classList.remove('is-invalid');
-        }
+                isSubmitting = true;
+                btn.setAttribute('aria-busy', 'true');
+                label.textContent = 'Logging in…';
+            });
 
-        if (!passwordVal || passwordVal.trim().length === 0) {
-          passwordInput.classList.add('is-invalid');
-          valid = false;
-        } else {
-          passwordInput.classList.remove('is-invalid');
-        }
+            // Restore button if user returns via back button
+            window.addEventListener('pageshow', function (ev) {
+                if (ev.persisted) {
+                    isSubmitting = false;
+                    btn.removeAttribute('aria-busy');
+                    label.textContent = step === 2 ? 'Log in' : 'Continue';
+                }
+            });
 
-        if (!valid) {
-          e.preventDefault();
-          clientErrorText.textContent = 'Please enter both a valid email address and your password.';
-          clientErrorAlert.classList.remove('d-none');
-          return;
-        }
+            // ---- Show / hide password ----
+            var tgl = document.getElementById('pw-toggle');
+            var eyeOpen = document.getElementById('eye-open');
+            var eyeOff = document.getElementById('eye-off');
+            tgl.addEventListener('click', function () {
+                var show = pass.type === 'password';
+                pass.type = show ? 'text' : 'password';
+                eyeOpen.hidden = show;
+                eyeOff.hidden = !show;
+                tgl.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            });
 
-        // Preserve email for failed-login redirect & Remember Me
-        sessionStorage.setItem('connecthub-last-email', emailVal);
-        if (rememberMe.checked) {
-          localStorage.setItem('connecthub-remembered-email', emailVal);
-        } else {
-          localStorage.removeItem('connecthub-remembered-email');
-        }
-
-        isSubmitting = true;
-        submitBtn.disabled = true;
-        submitBtnText.textContent = 'Signing in...';
-        submitSpinner.classList.remove('d-none');
-      });
-    })();
-  </script>
+            // ---- Forgot password notice ----
+            document.getElementById('forgot-link').addEventListener('click', function (e) {
+                e.preventDefault();
+                helpNotice.hidden = !helpNotice.hidden;
+            });
+        })();
+    </script>
 </body>
 </html>
