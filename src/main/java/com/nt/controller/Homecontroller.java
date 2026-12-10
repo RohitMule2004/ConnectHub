@@ -19,7 +19,7 @@ public class Homecontroller {
  
 	@RequestMapping("/")
 	public String page() {
-		return "index";
+		return "dashboard";
 	}
 	//my index page will open
 	

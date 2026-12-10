@@ -1,5 +1,6 @@
 
 package com.nt.controller;
+import jakarta.servlet.http.HttpSession;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -11,7 +12,6 @@ import com.nt.entity.Users;
 import com.nt.service.AuthSevice;
 import com.nt.service.ChatService;
 
-import jakarta.servlet.http.HttpSession;
 
 @Controller
 @SessionAttributes("user")
