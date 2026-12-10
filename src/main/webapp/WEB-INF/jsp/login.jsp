@@ -20,133 +20,115 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
 
   <!-- Bootstrap 5.3 & Bootstrap Icons -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
 
-  <!-- Lenis Smooth Scroll CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
-
   <style>
-    /* =========================================
-       THEME TOKENS — CRISP LIGHT (DEFAULT)
-    ========================================= */
     :root,
     [data-bs-theme="light"] {
-      --bg-canvas: #FFFFFF;
-      --bg-subtle: #F8FAFC;
+      --bg-canvas: #FAFAFB;
       --bg-surface: #FFFFFF;
-      --bg-elevated: #F1F5F9;
-      --navbar-bg: rgba(255, 255, 255, 0.84);
+      --bg-subtle: #F4F5F7;
+      --bg-elevated: #ECEEF2;
       --border-hairline: rgba(15, 23, 42, 0.08);
       --border-strong: rgba(15, 23, 42, 0.16);
       --accent: #4F46E5;
       --accent-hover: #4338CA;
       --accent-soft: rgba(79, 70, 229, 0.08);
-      --accent-border: rgba(79, 70, 229, 0.18);
       --accent-text: #4F46E5;
       --text-primary: #0F172A;
-      --text-secondary: #475569;
-      --text-muted: #64748B;
-      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-      --shadow-card: 0 24px 60px -12px rgba(15, 23, 42, 0.10), 0 4px 18px -4px rgba(15, 23, 42, 0.04);
-      --hero-glow: radial-gradient(ellipse 70% 55% at 50% -10%, rgba(79, 70, 229, 0.09), transparent 70%);
-      --grid-line: rgba(15, 23, 42, 0.035);
+      --text-secondary: #64748B;
+      --text-muted: #94A3B8;
+      --shadow-card: 0 12px 36px -10px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.03);
       --error-bg: rgba(239, 68, 68, 0.08);
-      --error-border: rgba(239, 68, 68, 0.24);
+      --error-border: rgba(239, 68, 68, 0.22);
       --error-text: #DC2626;
     }
 
-    /* =========================================
-       THEME TOKENS — DEEP SLATE DARK MODE
-    ========================================= */
     [data-bs-theme="dark"] {
       --bg-canvas: #09090B;
-      --bg-subtle: #0E0E12;
-      --bg-surface: #121216;
-      --bg-elevated: #1A1A20;
-      --navbar-bg: rgba(9, 9, 11, 0.82);
+      --bg-surface: #111115;
+      --bg-subtle: #18181D;
+      --bg-elevated: #222229;
       --border-hairline: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.18);
+      --border-strong: rgba(255, 255, 255, 0.16);
       --accent: #6366F1;
       --accent-hover: #4F46E5;
       --accent-soft: rgba(99, 102, 241, 0.14);
-      --accent-border: rgba(99, 102, 241, 0.28);
       --accent-text: #A5B4FC;
       --text-primary: #FAFAFA;
       --text-secondary: #A1A1AA;
       --text-muted: #71717A;
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
-      --shadow-card: 0 28px 64px rgba(0, 0, 0, 0.6);
-      --hero-glow: radial-gradient(ellipse 65% 50% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 70%);
-      --grid-line: rgba(255, 255, 255, 0.03);
+      --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.55);
       --error-bg: rgba(239, 68, 68, 0.12);
-      --error-border: rgba(239, 68, 68, 0.30);
+      --error-border: rgba(239, 68, 68, 0.28);
       --error-text: #FCA5A5;
     }
 
-    /* =========================================
-       BASE & TYPOGRAPHY
-    ========================================= */
-    html.lenis, html.lenis body {
-      height: auto;
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
     }
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-canvas);
       color: var(--text-primary);
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
+      justify-content: space-between;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    h1, h2, h3, h4, h5, .navbar-brand {
+    h1, .brand-name {
       font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
       letter-spacing: -0.025em;
+    }
+
+    /* Minimal Top Bar */
+    .top-bar {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
       color: var(--text-primary);
-    }
-
-    .text-body-secondary-custom {
-      color: var(--text-secondary);
-    }
-
-    .text-muted-custom {
-      color: var(--text-muted);
-    }
-
-    /* =========================================
-       TOP NAVBAR
-    ========================================= */
-    .navbar-minimal {
-      background: var(--navbar-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-bottom: 1px solid var(--border-hairline);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      font-weight: 700;
+      font-size: 1.05rem;
     }
 
     .brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       background: var(--accent);
       color: #fff;
-      border-radius: 10px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
-      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+      font-size: 0.88rem;
     }
 
-    .theme-toggle-btn {
-      width: 38px;
-      height: 38px;
+    .icon-btn {
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
       border: 1px solid var(--border-hairline);
       background: var(--bg-surface);
@@ -155,104 +137,72 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
-    .theme-toggle-btn:hover {
+    .icon-btn:hover {
       background: var(--bg-elevated);
       color: var(--text-primary);
       border-color: var(--border-strong);
-      transform: translateY(-1px);
     }
 
     [data-bs-theme="light"] .icon-sun { display: none; }
     [data-bs-theme="dark"] .icon-moon { display: none; }
 
-    .btn-minimal-ghost {
-      background: var(--bg-surface);
-      color: var(--text-primary);
-      border: 1px solid var(--border-hairline);
-      border-radius: 999px;
-      padding: 0.55rem 1.2rem;
-      font-weight: 500;
-      font-size: 0.88rem;
-      transition: all 0.18s ease;
-    }
-
-    .btn-minimal-ghost:hover {
-      background: var(--bg-elevated);
-      color: var(--text-primary);
-      border-color: var(--border-strong);
-    }
-
-    /* =========================================
-       AUTH STAGE & CARD
-    ========================================= */
+    /* Centered Viewport Stage */
     .auth-stage {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4rem 1rem 5rem;
-      background-image:
-        var(--hero-glow),
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 100% 100%, 48px 48px, 48px 48px;
+      padding: 1rem;
     }
 
     .auth-card {
       width: 100%;
-      max-width: 440px;
+      max-width: 380px;
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
-      border-radius: 22px;
-      padding: 2.5rem 2.25rem;
+      border-radius: 18px;
+      padding: 2rem 1.75rem;
       box-shadow: var(--shadow-card);
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    @media (max-width: 480px) {
-      .auth-card {
-        padding: 2rem 1.4rem;
-      }
+    .auth-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-primary);
     }
 
-    .access-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border: 1px solid var(--accent-border);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+    .auth-subtitle {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.5rem;
     }
 
     /* Error Alert */
     .auth-error {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       background: var(--error-bg);
       border: 1px solid var(--error-border);
       color: var(--error-text);
-      border-radius: 12px;
-      padding: 0.75rem 0.95rem;
-      font-size: 0.86rem;
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.84rem;
       font-weight: 500;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1rem;
     }
 
     /* Form Controls */
     .form-label-custom {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 600;
       color: var(--text-primary);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.35rem;
     }
 
     .input-wrapper {
@@ -261,22 +211,14 @@
       align-items: center;
     }
 
-    .input-icon-left {
-      position: absolute;
-      left: 14px;
-      color: var(--text-muted);
-      font-size: 1rem;
-      pointer-events: none;
-    }
-
     .auth-input {
       background-color: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 10px;
       color: var(--text-primary);
-      padding: 0.72rem 0.95rem 0.72rem 2.55rem;
-      font-size: 0.92rem;
-      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.9rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
 
     .auth-input::placeholder {
@@ -287,13 +229,13 @@
       background-color: var(--bg-surface);
       border-color: var(--accent);
       color: var(--text-primary);
-      box-shadow: 0 0 0 4px var(--accent-soft);
+      box-shadow: 0 0 0 3px var(--accent-soft);
       outline: none;
     }
 
     .password-toggle-btn {
       position: absolute;
-      right: 12px;
+      right: 10px;
       background: transparent;
       border: none;
       color: var(--text-muted);
@@ -302,7 +244,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: color 0.15s ease;
     }
 
     .password-toggle-btn:hover {
@@ -312,228 +253,107 @@
     .btn-auth-submit {
       background: var(--accent);
       color: #fff;
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 0.75rem 1.25rem;
+      border: none;
+      border-radius: 10px;
+      padding: 0.68rem 1rem;
       font-weight: 600;
-      font-size: 0.94rem;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
-      transition: background-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+      font-size: 0.92rem;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     .btn-auth-submit:hover {
       background: var(--accent-hover);
       color: #fff;
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(79, 70, 229, 0.35);
     }
 
-    /* Role Quick-Access Badges */
-    .role-divider {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 1.5rem 0 1rem;
+    .auth-footer-note {
+      text-align: center;
+      margin-top: 1.25rem;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .auth-link {
+      color: var(--accent-text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .auth-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Subtle Bottom Copyright */
+    .bottom-note {
+      text-align: center;
+      padding: 0.85rem 1rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 600;
+      flex-shrink: 0;
     }
 
-    .role-divider::before,
-    .role-divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--border-hairline);
-    }
-
-    .role-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0.35rem 0.8rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-decoration: none;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      border: 1px solid var(--border-hairline);
-      transition: all 0.15s ease;
-    }
-
-    .role-pill:hover {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border-color: var(--accent-border);
-      transform: translateY(-1px);
-    }
-
-    .dot-emerald {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10B981;
-    }
-
-    .dot-amber {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #F59E0B;
-    }
-
-    .dot-rose {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #EC4899;
-    }
-
-    /* =========================================
-       PROFESSIONAL MULTI-COLUMN FOOTER
-    ========================================= */
-    .site-footer {
-      margin-top: auto;
-      background: var(--bg-subtle);
-      border-top: 1px solid var(--border-hairline);
-      padding: 3.5rem 0 2rem;
-    }
-
-    .footer-heading {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-primary);
-      margin-bottom: 1rem;
-    }
-
-    .footer-link {
-      display: inline-block;
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-size: 0.88rem;
-      margin-bottom: 0.55rem;
-      transition: color 0.15s ease, transform 0.15s ease;
-    }
-
-    .footer-link:hover {
-      color: var(--accent-text);
-      transform: translateX(2px);
-    }
-
-    .live-dot {
-      width: 7px;
-      height: 7px;
-      background-color: #10B981;
-      border-radius: 50%;
-    }
-
-    .social-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      transition: all 0.18s ease;
-    }
-
-    .social-btn:hover {
-      background: var(--accent-soft);
-      color: var(--accent-text);
-      border-color: var(--accent-border);
-      transform: translateY(-2px);
-    }
-
-    .footer-bottom {
-      margin-top: 2.5rem;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border-hairline);
+    @media (max-height: 600px) {
+      .top-bar { padding: 0.65rem 1rem; }
+      .auth-card { padding: 1.5rem 1.4rem; }
+      .bottom-note { padding: 0.5rem 1rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. MINIMAL STICKY NAVBAR -->
-  <nav class="navbar navbar-minimal sticky-top py-3">
-    <div class="container d-flex align-items-center justify-content-between">
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-5" href="${pageContext.request.contextPath}/">
-        <span class="brand-icon"><i class="bi bi-chat-square-text-fill"></i></span>
-        <span>ConnectHub</span>
+  <header class="top-bar">
+    <a class="brand-link" href="${pageContext.request.contextPath}/">
+      <span class="brand-icon"><i class="bi bi-chat-square-text-fill"></i></span>
+      <span class="brand-name">ConnectHub</span>
+    </a>
+
+    <div class="d-flex align-items-center gap-2">
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle theme" title="Switch theme">
+        <i class="bi bi-moon-stars-fill icon-moon"></i>
+        <i class="bi bi-sun-fill icon-sun"></i>
+      </button>
+      <a href="${pageContext.request.contextPath}/" class="icon-btn" aria-label="Back to home" title="Home">
+        <i class="bi bi-house"></i>
       </a>
-
-      <div class="d-flex align-items-center gap-2">
-        <!-- Dark / Light Mode Toggle -->
-        <button type="button" id="themeToggle" class="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch theme">
-          <i class="bi bi-moon-stars-fill icon-moon"></i>
-          <i class="bi bi-sun-fill icon-sun"></i>
-        </button>
-
-        <a href="${pageContext.request.contextPath}/" class="btn btn-minimal-ghost">
-          <i class="bi bi-arrow-left me-1"></i> Home
-        </a>
-      </div>
     </div>
-  </nav>
+  </header>
 
-  <!-- 2. MAIN AUTH SECTION -->
   <main class="auth-stage">
     <section class="auth-card">
-      <div class="text-center mb-4">
-        <div class="access-pill mb-3">
-          <i class="bi bi-shield-lock-fill"></i>
-          <span>Member Access</span>
-        </div>
-        <h1 class="h3 fw-bold mb-1">Welcome back</h1>
-        <p class="small text-body-secondary-custom mb-0">
-          Sign in to open your real-time chat workspace.
-        </p>
-      </div>
+      <h1 class="auth-title">Sign in</h1>
+      <p class="auth-subtitle">Enter your credentials to continue to ConnectHub.</p>
 
       <form action="${pageContext.request.contextPath}/login" method="post">
         <c:if test="${not empty loginError}">
           <div class="auth-error" role="alert">
-            <i class="bi bi-exclamation-circle-fill mt-1"></i>
+            <i class="bi bi-exclamation-circle-fill"></i>
             <span><c:out value="${loginError}" /></span>
           </div>
         </c:if>
 
         <div class="mb-3">
           <label class="form-label form-label-custom" for="loginEmail">Email</label>
-          <div class="input-wrapper">
-            <i class="bi bi-envelope input-icon-left"></i>
-            <input
-              id="loginEmail"
-              class="form-control auth-input"
-              type="email"
-              name="email"
-              placeholder="you@connecthub.io"
-              autocomplete="email"
-              required
-            />
-          </div>
+          <input
+            id="loginEmail"
+            class="form-control auth-input"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
         </div>
 
         <div class="mb-4">
-          <div class="d-flex justify-content-between align-items-center">
-            <label class="form-label form-label-custom" for="loginPassword">Password</label>
-          </div>
+          <label class="form-label form-label-custom" for="loginPassword">Password</label>
           <div class="input-wrapper">
-            <i class="bi bi-lock input-icon-left"></i>
             <input
               id="loginPassword"
               class="form-control auth-input pe-5"
               type="password"
               name="password"
-              placeholder="Enter your password"
+              placeholder="••••••••"
               autocomplete="current-password"
               required
             />
@@ -544,109 +364,22 @@
         </div>
 
         <button type="submit" class="btn btn-auth-submit w-100">
-          Sign In <i class="bi bi-arrow-right ms-1"></i>
+          Sign In
         </button>
       </form>
 
-      <div class="text-center mt-4 small text-body-secondary-custom">
-        New to ConnectHub?
-        <a href="${pageContext.request.contextPath}/register" class="fw-semibold text-decoration-none" style="color: var(--accent-text);">
-          Create an account
-        </a>
-      </div>
-
-      <div class="role-divider">Quick Access</div>
-
-      <div class="d-flex flex-wrap justify-content-center gap-2">
-        <a href="${pageContext.request.contextPath}/chat" class="role-pill">
-          <span class="dot-emerald"></span> User Chat
-        </a>
-        <a href="${pageContext.request.contextPath}/admin/dashboard" class="role-pill">
-          <span class="dot-amber"></span> Admin
-        </a>
-        <a href="${pageContext.request.contextPath}/super-admin/dashboard" class="role-pill">
-          <span class="dot-rose"></span> Super Admin
-        </a>
+      <div class="auth-footer-note">
+        Don't have an account?
+        <a href="${pageContext.request.contextPath}/register" class="auth-link">Create one</a>
       </div>
     </section>
   </main>
 
-  <!-- 3. PROFESSIONAL MULTI-COLUMN FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="row g-4 justify-content-between">
-
-        <!-- Brand & Summary -->
-        <div class="col-lg-4">
-          <a class="d-inline-flex align-items-center gap-2 fw-bold fs-5 text-decoration-none mb-3" style="color: var(--text-primary);" href="${pageContext.request.contextPath}/">
-            <span class="brand-icon" style="width: 30px; height: 30px; font-size: 0.85rem; border-radius: 8px;">
-              <i class="bi bi-chat-square-text-fill"></i>
-            </span>
-            <span>ConnectHub</span>
-          </a>
-          <p class="small lh-lg text-body-secondary-custom mb-3" style="max-width: 320px;">
-            A calm, high-speed messaging workspace built for private chats, file collaboration, and safe community management.
-          </p>
-          <div class="d-inline-flex align-items-center gap-2 small mb-4 px-3 py-1 rounded-pill" style="background: var(--bg-surface); border: 1px solid var(--border-hairline); color: var(--text-secondary);">
-            <span class="live-dot"></span>
-            <span>All systems operational</span>
-          </div>
-          <div class="d-flex gap-2">
-            <a href="#" class="social-btn" aria-label="GitHub"><i class="bi bi-github"></i></a>
-            <a href="#" class="social-btn" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
-            <a href="#" class="social-btn" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-          </div>
-        </div>
-
-        <!-- Navigation -->
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="footer-heading">Platform</div>
-          <ul class="list-unstyled mb-0">
-            <li><a href="${pageContext.request.contextPath}/" class="footer-link">Home</a></li>
-            <li><a href="${pageContext.request.contextPath}/#features" class="footer-link">Features</a></li>
-            <li><a href="${pageContext.request.contextPath}/chat" class="footer-link">Workspace</a></li>
-          </ul>
-        </div>
-
-        <!-- Account -->
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="footer-heading">Account</div>
-          <ul class="list-unstyled mb-0">
-            <li><a href="${pageContext.request.contextPath}/login" class="footer-link">Sign In</a></li>
-            <li><a href="${pageContext.request.contextPath}/register" class="footer-link">Create Account</a></li>
-          </ul>
-        </div>
-
-        <!-- Administration -->
-        <div class="col-6 col-md-4 col-lg-2">
-          <div class="footer-heading">Administration</div>
-          <ul class="list-unstyled mb-0">
-            <li><a href="${pageContext.request.contextPath}/admin/dashboard" class="footer-link">Admin Dashboard</a></li>
-            <li><a href="${pageContext.request.contextPath}/super-admin/dashboard" class="footer-link">Super Admin</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small text-muted-custom">
-        <div>&copy; 2026 ConnectHub. All rights reserved.</div>
-        <div class="d-flex gap-4">
-          <a href="#" class="footer-link mb-0">Privacy Policy</a>
-          <a href="#" class="footer-link mb-0">Terms of Service</a>
-          <a href="#" class="footer-link mb-0">Security</a>
-        </div>
-      </div>
-    </div>
+  <footer class="bottom-note">
+    &copy; 2026 ConnectHub
   </footer>
 
-  <!-- Bootstrap 5.3 JS Bundle -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Lenis Smooth Scroll JS -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-
   <script>
-    // 1. Theme Toggle synced with index.jsp via localStorage
     const themeToggleBtn = document.getElementById('themeToggle');
     themeToggleBtn.addEventListener('click', () => {
       const currentTheme = document.documentElement.getAttribute('data-bs-theme');
@@ -655,7 +388,6 @@
       localStorage.setItem('connecthub-theme', nextTheme);
     });
 
-    // 2. Password Visibility Toggle
     const togglePasswordBtn = document.getElementById('togglePassword');
     const passwordInput = document.getElementById('loginPassword');
     const togglePasswordIcon = document.getElementById('togglePasswordIcon');
@@ -666,20 +398,6 @@
       togglePasswordIcon.classList.toggle('bi-eye', !isPassword);
       togglePasswordIcon.classList.toggle('bi-eye-slash', isPassword);
     });
-
-    // 3. Initialize Lenis Smooth Scroll
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
   </script>
 </body>
 </html>
