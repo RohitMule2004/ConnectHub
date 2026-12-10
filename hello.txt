@@ -1,0 +1,205 @@
+this s the steps to push on the git hub 
+
+
+
+!1) create repo 
+2) git clone ______
+3) code writing 
+4) git add .
+5) git commit -m ""
+6) code push origin main
+
+
+Microsoft Windows [Version 10.0.26300.10248]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\Rohit Mule\Documents\GitHub>git clone https://github.com/RohitMule2004/ConnectHub
+Cloning into 'ConnectHub'...
+remote: Enumerating objects: 3, done.
+remote: Counting objects: 100% (3/3), done.
+remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+Receiving objects: 100% (3/3), done.
+
+C:\Users\Rohit Mule\Documents\GitHub>git init
+Initialized empty Git repository in C:/Users/Rohit Mule/Documents/GitHub/.git/
+
+C:\Users\Rohit Mule\Documents\GitHub>dir
+ Volume in drive C is Windows
+ Volume Serial Number is 2658-C19A
+
+ Directory of C:\Users\Rohit Mule\Documents\GitHub
+
+10-12-2026  14:24    <DIR>          .
+09-06-2026  08:06    <DIR>          ..
+10-12-2026  14:25    <DIR>          ConnectHub
+10-12-2026  14:18            91,476 connecthub.zip
+26-04-2023  13:50    <DIR>          currencyconverter
+               1 File(s)         91,476 bytes
+               4 Dir(s)  39,291,457,536 bytes free
+
+C:\Users\Rohit Mule\Documents\GitHub>cd ConnectHub
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>dir
+ Volume in drive C is Windows
+ Volume Serial Number is 2658-C19A
+
+ Directory of C:\Users\Rohit Mule\Documents\GitHub\ConnectHub
+
+10-12-2026  14:25    <DIR>          .
+10-12-2026  14:24    <DIR>          ..
+06-12-2026  14:46             1,690 .classpath
+10-12-2026  14:25    <DIR>          .mvn
+04-12-2026  21:31             1,086 .project
+10-12-2026  14:25    <DIR>          .settings
+06-12-2026  14:05             5,183 pom.xml
+10-12-2026  14:23                12 README.md
+10-12-2026  14:25    <DIR>          src
+10-12-2026  14:25    <DIR>          target
+               4 File(s)          7,971 bytes
+               6 Dir(s)  39,291,457,536 bytes free
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .classpath
+        .mvn/
+        .project
+        .settings/
+        pom.xml
+        src/
+        target/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>git commit -m "created real time chatApplication"
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .classpath
+        .mvn/
+        .project
+        .settings/
+        pom.xml
+        src/
+        target/
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>git add .
+warning: in the working copy of 'src/main/webapp/WEB-INF/css/chat.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-1.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-2.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-3.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-4.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-5.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-elena.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-group-ds.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-marcus.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-maya.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-rohit.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/avatar-sarah.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/feature-chat.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/feature-moderation.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/feature-security.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/hero-chat-card.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/hero-preview.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/logo.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/images/shared-preview.svg', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/webapp/WEB-INF/web.xml', LF will be replaced by CRLF the next time Git touches it
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>git commit -m "created real time chatApplication"
+[main 61a9bd8] created real time chatApplication
+ 72 files changed, 6651 insertions(+)
+ create mode 100644 .classpath
+ create mode 100644 .mvn/jvm.config
+ create mode 100644 .mvn/maven.config
+ create mode 100644 .project
+ create mode 100644 .settings/.jsdtscope
+ create mode 100644 .settings/org.eclipse.core.resources.prefs
+ create mode 100644 .settings/org.eclipse.jdt.core.prefs
+ create mode 100644 .settings/org.eclipse.ltk.core.refactoring.prefs
+ create mode 100644 .settings/org.eclipse.m2e.core.prefs
+ create mode 100644 .settings/org.eclipse.wst.common.component
+ create mode 100644 .settings/org.eclipse.wst.common.project.facet.core.xml
+ create mode 100644 .settings/org.eclipse.wst.jsdt.ui.superType.container
+ create mode 100644 .settings/org.eclipse.wst.jsdt.ui.superType.name
+ create mode 100644 .settings/org.eclipse.wst.validation.prefs
+ create mode 100644 pom.xml
+ create mode 100644 src/main/java/com/nt/controller/AuthController.java
+ create mode 100644 src/main/java/com/nt/controller/ChatController.java
+ create mode 100644 src/main/java/com/nt/controller/Homecontroller.java
+ create mode 100644 src/main/java/com/nt/controller/MySQLCleanupListener.java
+ create mode 100644 src/main/java/com/nt/dao/ConversationDao.java
+ create mode 100644 src/main/java/com/nt/dao/Homedao.java
+ create mode 100644 src/main/java/com/nt/dao/Messagedao.java
+ create mode 100644 src/main/java/com/nt/dao/UserMapper.java
+ create mode 100644 src/main/java/com/nt/entity/ChatFriend.java
+ create mode 100644 src/main/java/com/nt/entity/Message.java
+ create mode 100644 src/main/java/com/nt/entity/Users.java
+ create mode 100644 src/main/java/com/nt/service/AuthSevice.java
+ create mode 100644 src/main/java/com/nt/service/ChatService.java
+ create mode 100644 src/main/java/com/nt/service/Homeservice.java
+ create mode 100644 src/main/webapp/WEB-INF/css/chat.css
+ create mode 100644 src/main/webapp/WEB-INF/css/style.css
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-1.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-2.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-3.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-4.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-5.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-elena.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-group-ds.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-marcus.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-maya.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-rohit.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/avatar-sarah.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/feature-chat.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/feature-moderation.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/feature-security.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/hero-chat-card.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/hero-preview.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/logo.svg
+ create mode 100644 src/main/webapp/WEB-INF/images/shared-preview.svg
+ create mode 100644 src/main/webapp/WEB-INF/jsp/NewFile.jsp
+ create mode 100644 src/main/webapp/WEB-INF/jsp/dashboard.jsp
+ create mode 100644 src/main/webapp/WEB-INF/jsp/index.jsp
+ create mode 100644 src/main/webapp/WEB-INF/jsp/login.jsp
+ create mode 100644 src/main/webapp/WEB-INF/jsp/register.jsp
+ create mode 100644 src/main/webapp/WEB-INF/jsp/roughindex
+ create mode 100644 src/main/webapp/WEB-INF/spring-servlet.xml
+ create mode 100644 src/main/webapp/WEB-INF/web.xml
+ create mode 100644 target/classes/com/nt/controller/AuthController.class
+ create mode 100644 target/classes/com/nt/controller/ChatController.class
+ create mode 100644 target/classes/com/nt/controller/Homecontroller.class
+ create mode 100644 target/classes/com/nt/dao/ConversationDao.class
+ create mode 100644 target/classes/com/nt/dao/Homedao.class
+ create mode 100644 target/classes/com/nt/dao/Messagedao.class
+ create mode 100644 target/classes/com/nt/entity/ChatFriend.class
+ create mode 100644 target/classes/com/nt/entity/Message.class
+ create mode 100644 target/classes/com/nt/entity/Users.class
+ create mode 100644 target/classes/com/nt/service/AuthSevice.class
+ create mode 100644 target/classes/com/nt/service/ChatService.class
+ create mode 100644 target/classes/com/nt/service/Homeservice.class
+ create mode 100644 target/m2e-wtp/web-resources/META-INF/MANIFEST.MF
+ create mode 100644 target/m2e-wtp/web-resources/META-INF/maven/com.nt/connecthub/pom.properties
+ create mode 100644 target/m2e-wtp/web-resources/META-INF/maven/com.nt/connecthub/pom.xml
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>git push origin main
+info: please complete authentication in your browser...
+Enumerating objects: 103, done.
+Counting objects: 100% (103/103), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (89/89), done.
+Writing objects: 100% (102/102), 65.45 KiB | 1.45 MiB/s, done.
+Total 102 (delta 13), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (13/13), done.
+To https://github.com/RohitMule2004/ConnectHub
+   a8008cd..61a9bd8  main -> main
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>notepad hello.txt
+
+C:\Users\Rohit Mule\Documents\GitHub\ConnectHub>^A
