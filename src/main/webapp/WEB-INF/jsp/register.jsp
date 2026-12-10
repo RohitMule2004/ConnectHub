@@ -1,8 +1,7 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html>
-<head>
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,28 +9,25 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Spring Boot Thymeleaf/JSP hook here: th:href="@{/css/style.css}" -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css" />
 </head>
 <body>
 
   <main class="auth-page">
-    <a href="/" class="brand-lockup">
-      <img src="images/logo.svg" alt="ConnectHub Logo" />
+    <a href="${pageContext.request.contextPath}/" class="brand-lockup">
+      <img src="${pageContext.request.contextPath}/images/logo.svg" alt="ConnectHub Logo" />
       <span>ConnectHub</span>
     </a>
 
     <section class="aurora-card auth-card">
       <div class="auth-header">
-        <span class="badge badge-pink">Join ConnectHub</span>
+        <span class="badge badge-violet">Join ConnectHub</span>
         <h1>Create your account</h1>
-        <p>Start private &amp; group messaging with instant WebSocket sync.</p>
+        <p>Start private &amp; group messaging in a calm dark workspace.</p>
       </div>
 
-
-      <!-- Spring Boot Thymeleaf/JSP hook here: th:action="@{/register}" th:object="${registerRequest}" method="post" -->
       <form action="${pageContext.request.contextPath}/register" method="post">
         <div class="form-group">
           <label class="form-label" for="regFullName">Full Name</label>
@@ -52,6 +48,7 @@
             class="form-input"
             type="text"
             name="username"
+            value="<c:out value='${param.username}' />"
             placeholder="rohit_dev"
             required
           />
@@ -81,22 +78,37 @@
           />
         </div>
 
-        <button type="submit" class="btn btn-primary btn-block">Create ConnectHub Account</button>
+        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
       </form>
 
       <div class="auth-footer-links">
         <div>
-          Already have an account? <a href="/login"><strong>Sign In</strong></a>
+          Already have an account?
+          <a href="${pageContext.request.contextPath}/login"><strong>Sign In</strong></a>
         </div>
 
         <div class="role-preview-links">
-          <a href="/chat" class="badge badge-online">User Chat (/chat)</a>
-          <a href="/admin/dashboard" class="badge badge-pending">Admin (/admin/dashboard)</a>
-          <a href="/super-admin/dashboard" class="badge badge-pink">Super Admin (/super-admin/dashboard)</a>
+          <a href="${pageContext.request.contextPath}/chat" class="badge badge-online">User Chat</a>
+          <a href="${pageContext.request.contextPath}/admin/dashboard" class="badge badge-pending">Admin</a>
+          <a href="${pageContext.request.contextPath}/super-admin/dashboard" class="badge badge-pink">Super Admin</a>
         </div>
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div class="site-footer-brand">
+        <strong>ConnectHub</strong>
+        <span>&copy; 2026 All rights reserved.</span>
+      </div>
+      <div class="site-footer-links">
+        <a href="${pageContext.request.contextPath}/">Home</a>
+        <a href="${pageContext.request.contextPath}/login">Sign In</a>
+        <a href="${pageContext.request.contextPath}/chat">Workspace</a>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>

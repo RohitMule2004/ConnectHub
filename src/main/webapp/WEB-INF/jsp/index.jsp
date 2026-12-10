@@ -1,11 +1,11 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isELIgnored="false" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ConnectHub — Instant Real-Time Chat &amp; Communities</title>
+  <title>ConnectHub — Minimal Real-Time Messaging</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,344 +18,411 @@
 
   <style>
     :root {
-      --bg-pastel: #F8F7FF;
-      --violet-main: #7C3AED;
-      --violet-dark: #5B21B6;
-      --pink-accent: #EC4899;
-      --text-dark: #1E1B4B;
-      --text-muted: #64748B;
+      --bg-canvas: #09090B;
+      --bg-surface: #111114;
+      --bg-elevated: #18181B;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --accent: #6366F1;
+      --accent-hover: #4F46E5;
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
     }
 
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: var(--bg-pastel);
-      color: var(--text-dark);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     h1, h2, h3, h4, .navbar-brand {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      letter-spacing: -0.025em;
     }
 
-    /* Glass Navbar */
-    .navbar-glass {
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+    /* Minimalist Glass Navbar */
+    .navbar-minimal {
+      background: rgba(9, 9, 11, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      background: linear-gradient(135deg, var(--violet-main), var(--pink-accent));
+      width: 34px;
+      height: 34px;
+      background: var(--accent);
       color: #fff;
-      border-radius: 12px;
+      border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.25rem;
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.25);
+      font-size: 1rem;
     }
 
-    /* Hero Mesh Background */
+    .nav-link {
+      color: var(--text-secondary) !important;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary) !important;
+    }
+
+    /* Subtle Hero Glow */
     .hero-section {
       background:
-        radial-gradient(circle at 10% 20%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 90% 15%, rgba(236, 72, 153, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.1) 0%, transparent 50%);
-      padding: 4.5rem 0 5rem;
+        radial-gradient(ellipse 60% 50% at 50% -10%, rgba(99, 102, 241, 0.14), transparent);
+      padding: 5.5rem 0 5rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
     }
 
     .gradient-text {
-      background: linear-gradient(135deg, var(--violet-main), var(--pink-accent));
+      background: linear-gradient(135deg, #FFFFFF 0%, #A5B4FC 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* Pulsing Green Live Dot */
-    .live-dot {
-      width: 10px;
-      height: 10px;
-      background-color: #10B981;
-      border-radius: 50%;
-      display: inline-block;
-      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
-    }
-
     /* Buttons */
-    .btn-aurora {
-      background: linear-gradient(135deg, var(--violet-main), #6366F1);
+    .btn-minimal-primary {
+      background: var(--accent);
       color: #fff;
-      border: none;
-      border-radius: 50px;
-      padding: 0.75rem 1.75rem;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
       font-weight: 600;
-      box-shadow: 0 10px 22px rgba(124, 58, 237, 0.28);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      font-size: 0.9rem;
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .btn-aurora:hover {
+    .btn-minimal-primary:hover {
+      background: var(--accent-hover);
       color: #fff;
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(124, 58, 237, 0.36);
+      transform: translateY(-1px);
     }
 
-    .btn-outline-aurora {
-      background: #fff;
-      color: var(--text-dark);
-      border: 1px solid rgba(124, 58, 237, 0.2);
-      border-radius: 50px;
-      padding: 0.75rem 1.5rem;
-      font-weight: 600;
-      transition: all 0.2s ease;
+    .btn-minimal-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 0.65rem 1.35rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      transition: all 0.15s ease;
     }
 
-    .btn-outline-aurora:hover {
-      background: #F3E8FF;
-      color: var(--violet-main);
-      border-color: var(--violet-main);
+    .btn-minimal-ghost:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
-    /* Instant Start Input Box (Camgo/Ome.gg Style) */
+    /* Quick Start Input */
     .quick-start-box {
-      background: #fff;
-      border-radius: 50px;
-      padding: 6px;
-      box-shadow: 0 14px 35px rgba(30, 27, 75, 0.08);
-      border: 1px solid rgba(124, 58, 237, 0.15);
+      background: var(--bg-surface);
+      border-radius: 999px;
+      padding: 5px;
+      border: 1px solid var(--border-hairline);
+      transition: border-color 0.15s ease;
+    }
+
+    .quick-start-box:focus-within {
+      border-color: var(--accent);
     }
 
     .quick-start-box input {
       border: none;
       outline: none;
       box-shadow: none !important;
-      padding-left: 1.25rem;
-      font-weight: 500;
+      padding-left: 1rem;
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .quick-start-box input::placeholder {
+      color: var(--text-muted);
     }
 
     .topic-pill {
-      background: #fff;
-      color: var(--text-dark);
-      border: 1px solid rgba(124, 58, 237, 0.15);
-      border-radius: 50px;
-      padding: 0.35rem 0.9rem;
-      font-size: 0.85rem;
-      font-weight: 600;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 999px;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
       text-decoration: none;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .topic-pill:hover {
-      background: var(--violet-main);
-      color: #fff;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.18);
     }
 
-    /* Floating Chat Preview Card */
+    /* Minimalist Chat Preview Card */
     .chat-mockup-card {
-      background: #fff;
-      border-radius: 26px;
-      border: 1px solid rgba(124, 58, 237, 0.12);
-      box-shadow: 0 24px 50px rgba(30, 27, 75, 0.1);
+      background: var(--bg-surface);
+      border-radius: 20px;
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       overflow: hidden;
     }
 
     .mockup-header {
-      background: linear-gradient(135deg, #F5F3FF, #FDF2F8);
-      padding: 1rem 1.25rem;
-      border-bottom: 1px solid rgba(124, 58, 237, 0.08);
+      background: var(--bg-elevated);
+      padding: 0.95rem 1.25rem;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .avatar-circle {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
+      font-size: 0.85rem;
       color: #fff;
     }
 
     .bubble-received {
-      background: #F1F5F9;
-      color: var(--text-dark);
-      border-radius: 18px 18px 18px 4px;
-      padding: 0.75rem 1rem;
-      font-size: 0.92rem;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px 16px 16px 4px;
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
       max-width: 82%;
     }
 
     .bubble-sent {
-      background: linear-gradient(135deg, var(--violet-main), #6366F1);
+      background: var(--accent);
       color: #fff;
-      border-radius: 18px 18px 4px 18px;
-      padding: 0.75rem 1rem;
-      font-size: 0.92rem;
+      border-radius: 16px 16px 4px 16px;
+      padding: 0.7rem 1rem;
+      font-size: 0.88rem;
       max-width: 82%;
       margin-left: auto;
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.22);
     }
 
-    /* Feature Cards */
+    /* Minimalist Feature Cards */
+    .section-divider {
+      border-top: 1px solid var(--border-hairline);
+    }
+
     .feature-card {
-      background: #fff;
-      border-radius: 22px;
-      border: 1px solid rgba(124, 58, 237, 0.08);
+      background: var(--bg-surface);
+      border-radius: 16px;
+      border: 1px solid var(--border-hairline);
       padding: 1.75rem;
       height: 100%;
-      box-shadow: 0 10px 28px rgba(30, 27, 75, 0.04);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .feature-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 36px rgba(124, 58, 237, 0.1);
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.16);
     }
 
     .feature-icon-box {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.12);
+      color: #A5B4FC;
+      border: 1px solid rgba(99, 102, 241, 0.2);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.4rem;
-      margin-bottom: 1.15rem;
+      font-size: 1.2rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Minimalist Footer */
+    .site-footer {
+      margin-top: auto;
+      background: var(--bg-canvas);
+      border-top: 1px solid var(--border-hairline);
+      padding: 2rem 0;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--text-primary);
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. STICKY GLASS NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-glass sticky-top py-3">
+  <!-- 1. STICKY MINIMALIST NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-minimal sticky-top py-3">
     <div class="container">
-      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4" href="${pageContext.request.contextPath}/">
-        <span class="brand-icon"><i class="bi bi-chat-heart-fill"></i></span>
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-5 text-white" href="${pageContext.request.contextPath}/">
+        <span class="brand-icon"><i class="bi bi-chat-square-text-fill"></i></span>
         <span>ConnectHub</span>
       </a>
 
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="mainNav">
-        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3 fw-medium">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
           <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
           <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
-          <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/chat">Chat Workspace</a></li>
-          <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/admin/dashboard">Admin Console</a></li>
+          <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/chat">Workspace</a></li>
+          <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/admin/dashboard">Admin</a></li>
         </ul>
 
         <div class="d-flex align-items-center gap-2">
-          <a href="${pageContext.request.contextPath}/login" class="btn btn-outline-aurora btn-sm px-4 py-2">Sign In</a>
-          <a href="${pageContext.request.contextPath}/register" class="btn btn-aurora btn-sm px-4 py-2">Get Started</a>
+          <a href="${pageContext.request.contextPath}/login" class="btn btn-minimal-ghost btn-sm px-3 py-2">Sign In</a>
+          <a href="${pageContext.request.contextPath}/register" class="btn btn-minimal-primary btn-sm px-3 py-2">Get Started</a>
         </div>
       </div>
     </div>
   </nav>
 
-  <!-- 2. HERO SECTION (Instant-Action Style) -->
+  <!-- 2. HERO SECTION -->
   <section class="hero-section">
     <div class="container">
       <div class="row align-items-center g-5">
 
-        <!-- Left Column: Headline & Quick Start -->
+        <!-- Left Column -->
         <div class="col-lg-6">
-          <div class="d-inline-flex align-items-center gap-2 bg-white px-3 py-2 rounded-pill shadow-sm border mb-4">
+          <div class="status-pill mb-4">
             <span class="live-dot"></span>
-            <span class="small fw-semibold text-dark">1,280+ Active Users Online Now</span>
+            <span>Real-Time Messaging Workspace</span>
           </div>
 
-          <h1 class="display-4 fw-extrabold lh-sm mb-3" style="font-weight: 800;">
-            Meet, Chat &amp; Connect in <span class="gradient-text">Real Time.</span>
+          <h1 class="display-4 fw-bold lh-sm mb-3">
+            Focused conversations, <span class="gradient-text">built for speed.</span>
           </h1>
 
-          <p class="lead text-muted mb-4">
-            Jump into instant 1-on-1 conversations or vibrant group rooms. Built with WebSocket speed, read receipts, and smart community moderation.
+          <p class="lead mb-4" style="color: var(--text-secondary); font-size: 1.05rem;">
+            Private 1-on-1 chats, file sharing, and clean community moderation—wrapped in a calm, distraction-free dark workspace.
           </p>
 
-          <!-- Instant Entry Form -> Routes to Register / Chat -->
+          <!-- Instant Entry Form -> Routes to Register -->
           <form action="${pageContext.request.contextPath}/register" method="get" class="quick-start-box d-flex align-items-center mb-3">
-            <i class="bi bi-at text-muted ms-3 fs-5"></i>
-            <input type="text" name="username" class="form-control bg-transparent" placeholder="Choose your username to start..." required />
-            <button type="submit" class="btn btn-aurora text-nowrap">
-              Start Chatting <i class="bi bi-arrow-right ms-1"></i>
+            <i class="bi bi-at ms-3 fs-5" style="color: var(--text-muted);"></i>
+            <input type="text" name="username" class="form-control bg-transparent" placeholder="Pick a username to begin..." required />
+            <button type="submit" class="btn btn-minimal-primary text-nowrap">
+              Start <i class="bi bi-arrow-right ms-1"></i>
             </button>
           </form>
 
-          <!-- Popular Interest / Room Pills -->
+          <!-- Quick Room Pills -->
           <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
-            <span class="small text-muted fw-semibold me-1">Trending Rooms:</span>
+            <span class="small me-1" style="color: var(--text-muted);">Channels:</span>
             <a href="${pageContext.request.contextPath}/chat" class="topic-pill">#general</a>
             <a href="${pageContext.request.contextPath}/chat" class="topic-pill">#java-devs</a>
-            <a href="${pageContext.request.contextPath}/chat" class="topic-pill">#study-buddy</a>
-            <a href="${pageContext.request.contextPath}/chat" class="topic-pill">#music-lounge</a>
+            <a href="${pageContext.request.contextPath}/chat" class="topic-pill">#design</a>
+            <a href="${pageContext.request.contextPath}/chat" class="topic-pill">#random</a>
           </div>
         </div>
 
-        <!-- Right Column: Live Chat UI Preview -->
+        <!-- Right Column: Minimalist Chat Preview -->
         <div class="col-lg-6">
           <div class="chat-mockup-card">
-            <!-- Header -->
             <div class="mockup-header d-flex align-items-center justify-content-between">
               <div class="d-flex align-items-center gap-3">
-                <div class="avatar-circle" style="background: linear-gradient(135deg, #EC4899, #F43F5E);">AV</div>
+                <div class="avatar-circle" style="background: var(--accent);">AV</div>
                 <div>
-                  <div class="fw-bold d-flex align-items-center gap-2">
+                  <div class="fw-semibold d-flex align-items-center gap-2 text-white" style="font-size: 0.92rem;">
                     Aarav Verma
-                    <span class="badge rounded-pill text-bg-success" style="font-size: 0.7rem;">Online</span>
+                    <span class="live-dot" style="width: 7px; height: 7px; box-shadow: none;"></span>
                   </div>
-                  <div class="small text-muted"><i class="bi bi-shield-check text-primary"></i> Verified Member &bull; #java-devs</div>
+                  <div class="small" style="color: var(--text-muted); font-size: 0.78rem;">#java-devs &bull; Online</div>
                 </div>
               </div>
-              <span class="badge rounded-pill bg-white text-dark border px-3 py-2">
-                <i class="bi bi-lightning-charge-fill text-warning"></i> Live WS
+              <span class="badge rounded-pill border px-2 py-1" style="background: rgba(255,255,255,0.04); border-color: var(--border-hairline) !important; color: var(--text-secondary); font-weight: 500;">
+                Live
               </span>
             </div>
 
-            <!-- Messages Area -->
-            <div class="p-4 d-flex flex-column gap-3" style="background: #FAFAFF;">
+            <div class="p-4 d-flex flex-column gap-3" style="background: var(--bg-canvas);">
               <div>
                 <div class="bubble-received">
-                  Hey! Welcome to ConnectHub 👋 Are you joining the Spring Boot &amp; WebSocket group chat today?
+                  Hey! Welcome to ConnectHub. Ready to sync on the Spring MVC release?
                 </div>
-                <div class="small text-muted mt-1 ms-1" style="font-size: 0.75rem;">10:14 AM</div>
+                <div class="small mt-1 ms-1" style="color: var(--text-muted); font-size: 0.72rem;">10:14 AM</div>
               </div>
 
               <div class="text-end">
                 <div class="bubble-sent text-start">
-                  Yes! Just signed in. Love how clean and fast the messages deliver here! 🚀
+                  Yes, just logged in. The new dark workspace feels super clean.
                 </div>
-                <div class="small text-muted mt-1 me-1" style="font-size: 0.75rem;">
-                  10:15 AM <i class="bi bi-check2-all text-primary fw-bold"></i>
+                <div class="small mt-1 me-1" style="color: var(--text-muted); font-size: 0.72rem;">
+                  10:15 AM <i class="bi bi-check2-all text-info"></i>
                 </div>
               </div>
 
               <div>
                 <div class="bubble-received">
-                  Awesome, I just added you to the group channel. See you inside!
+                  Agreed. Sharing the architecture notes in a second.
                 </div>
-                <div class="small text-muted mt-1 ms-1" style="font-size: 0.75rem;">10:15 AM</div>
+                <div class="small mt-1 ms-1" style="color: var(--text-muted); font-size: 0.72rem;">10:15 AM</div>
               </div>
             </div>
 
-            <!-- Bottom Input Preview + Quick Role Links -->
-            <div class="p-3 bg-white border-top">
-              <div class="d-flex align-items-center gap-2 bg-light rounded-pill px-3 py-2 mb-3">
-                <i class="bi bi-emoji-smile text-muted"></i>
-                <span class="text-muted small flex-grow-1">Write a message in real time...</span>
-                <a href="${pageContext.request.contextPath}/chat" class="btn btn-aurora btn-sm rounded-pill px-3 py-1">
-                  <i class="bi bi-send-fill"></i>
+            <div class="p-3 border-top" style="background: var(--bg-surface); border-color: var(--border-hairline) !important;">
+              <div class="d-flex align-items-center gap-2 rounded-pill px-3 py-2" style="background: var(--bg-elevated); border: 1px solid var(--border-hairline);">
+                <span class="small flex-grow-1" style="color: var(--text-muted);">Type a message...</span>
+                <a href="${pageContext.request.contextPath}/chat" class="btn btn-minimal-primary btn-sm rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 30px; height: 30px; padding: 0;" aria-label="Open Chat">
+                  <i class="bi bi-arrow-up-short fs-5"></i>
                 </a>
-              </div>
-
-              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-1">
-                <span class="small text-muted fw-semibold">Quick Role Previews:</span>
-                <div class="d-flex gap-2">
-                  <a href="${pageContext.request.contextPath}/chat" class="btn btn-sm btn-light border rounded-pill">User Chat</a>
-                  <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn btn-sm btn-light border rounded-pill">Admin</a>
-                  <a href="${pageContext.request.contextPath}/super-admin/dashboard" class="btn btn-sm btn-light border rounded-pill">Super Admin</a>
-                </div>
               </div>
             </div>
           </div>
@@ -365,48 +432,47 @@
     </div>
   </section>
 
-  <!-- 3. WHY CONNECTHUB (3 Feature Cards) -->
-  <section id="features" class="py-5 bg-white">
+  <!-- 3. FEATURES -->
+  <section id="features" class="py-5 section-divider">
     <div class="container py-3">
-      <div class="text-center mb-5">
-        <span class="badge rounded-pill px-3 py-2 mb-2" style="background: #F3E8FF; color: var(--violet-main);">WHY CONNECTHUB</span>
-        <h2 class="fw-bold">Everything You Need for Safe, Fast Messaging</h2>
-        <p class="text-muted">Designed for effortless conversations with enterprise-grade control underneath.</p>
+      <div class="mb-5">
+        <span class="small text-uppercase fw-semibold" style="color: #A5B4FC; letter-spacing: 0.08em;">Features</span>
+        <h2 class="fw-bold mt-1 text-white">Everything essential, nothing extra.</h2>
       </div>
 
       <div class="row g-4">
         <div class="col-md-4">
           <div class="feature-card">
-            <div class="feature-icon-box" style="background: #EDE9FE; color: #7C3AED;">
-              <i class="bi bi-chat-dots-fill"></i>
+            <div class="feature-icon-box">
+              <i class="bi bi-chat-dots"></i>
             </div>
-            <h4 class="fw-bold h5">Instant Private &amp; Group Chat</h4>
-            <p class="text-muted mb-0">
-              Send messages with zero page reloads, see live delivery &amp; read receipts, and create group rooms with friends in one click.
+            <h3 class="fw-semibold h5 text-white">Instant Messaging</h3>
+            <p class="mb-0 small lh-lg" style="color: var(--text-secondary);">
+              Fast 1-on-1 conversations with image and document attachments in a clean, focused feed.
             </p>
           </div>
         </div>
 
         <div class="col-md-4">
           <div class="feature-card">
-            <div class="feature-icon-box" style="background: #FCE7F3; color: #DB2777;">
-              <i class="bi bi-shield-lock-fill"></i>
+            <div class="feature-icon-box">
+              <i class="bi bi-shield-check"></i>
             </div>
-            <h4 class="fw-bold h5">Safe Community Moderation</h4>
-            <p class="text-muted mb-0">
-              Report or block disruptive users immediately. Dedicated Admin dashboards review reports and keep every chat room friendly.
+            <h3 class="fw-semibold h5 text-white">Community Safety</h3>
+            <p class="mb-0 small lh-lg" style="color: var(--text-secondary);">
+              Report or block disruptive users directly from any conversation header with a single click.
             </p>
           </div>
         </div>
 
         <div class="col-md-4">
           <div class="feature-card">
-            <div class="feature-icon-box" style="background: #D1FAE5; color: #059669;">
-              <i class="bi bi-person-badge-fill"></i>
+            <div class="feature-icon-box">
+              <i class="bi bi-layers"></i>
             </div>
-            <h4 class="fw-bold h5">Role-Based Access Control</h4>
-            <p class="text-muted mb-0">
-              Separate workspaces for Users, Admins, and Super Admins backed by secure authentication and complete audit logs.
+            <h3 class="fw-semibold h5 text-white">Role Workspaces</h3>
+            <p class="mb-0 small lh-lg" style="color: var(--text-secondary);">
+              Dedicated views for members, admins, and super admins backed by session-secured routes.
             </p>
           </div>
         </div>
@@ -414,188 +480,50 @@
     </div>
   </section>
 
-  <!-- 4. HOW IT WORKS (3 Simple Steps) -->
-  <section id="how-it-works" class="py-5">
+  <!-- 4. HOW IT WORKS -->
+  <section id="how-it-works" class="py-5 section-divider">
     <div class="container py-3">
-      <div class="text-center mb-5">
-        <h2 class="fw-bold">Start Chatting in 30 Seconds</h2>
-        <p class="text-muted">No complicated setup—just create your profile and connect.</p>
-      </div>
-
-      <div class="row g-4 text-center">
+      <div class="row g-4">
         <div class="col-md-4">
-          <div class="p-4">
-            <div class="avatar-circle mx-auto mb-3 fs-5" style="background: var(--violet-main);">1</div>
-            <h5 class="fw-bold">Create Free Account</h5>
-            <p class="text-muted small">Pick your unique handle and set up your ConnectHub profile.</p>
-          </div>
+          <div class="step-badge">1</div>
+          <h4 class="fw-semibold h6 text-white">Create an Account</h4>
+          <p class="small mb-0" style="color: var(--text-secondary);">Choose your handle and register in seconds.</p>
         </div>
         <div class="col-md-4">
-          <div class="p-4">
-            <div class="avatar-circle mx-auto mb-3 fs-5" style="background: var(--pink-accent);">2</div>
-            <h5 class="fw-bold">Find Friends or Rooms</h5>
-            <p class="text-muted small">Search users directly or join active topic-based group channels.</p>
-          </div>
+          <div class="step-badge">2</div>
+          <h4 class="fw-semibold h6 text-white">Connect with Friends</h4>
+          <p class="small mb-0" style="color: var(--text-secondary);">Open your sidebar and pick any active conversation.</p>
         </div>
         <div class="col-md-4">
-          <div class="p-4">
-            <div class="avatar-circle mx-auto mb-3 fs-5" style="background: #10B981;">3</div>
-            <h5 class="fw-bold">Message in Real Time</h5>
-            <p class="text-muted small">Enjoy smooth, responsive messaging across mobile, tablet, and desktop.</p>
-          </div>
+          <div class="step-badge">3</div>
+          <h4 class="fw-semibold h6 text-white">Share &amp; Collaborate</h4>
+          <p class="small mb-0" style="color: var(--text-secondary);">Send text, images, and PDFs seamlessly.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. FOOTER -->
-  <footer class="bg-white border-top py-4">
+  <!-- 5. MINIMALIST DARK FOOTER -->
+  <footer class="site-footer">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
-      <div class="d-flex align-items-center gap-2 fw-bold">
-        <i class="bi bi-chat-heart-fill text-primary"></i>
-        <span>ConnectHub</span>
-        <span class="text-muted fw-normal small ms-2">&copy; 2026 All rights reserved.</span>
+      <div class="d-flex align-items-center gap-2 small" style="color: var(--text-secondary);">
+        <span class="brand-icon" style="width: 24px; height: 24px; font-size: 0.72rem; border-radius: 6px;">
+          <i class="bi bi-chat-square-text-fill"></i>
+        </span>
+        <strong class="text-white">ConnectHub</strong>
+        <span>&copy; 2026 All rights reserved.</span>
       </div>
 
-      <div class="d-flex gap-4 small fw-semibold">
-        <a href="${pageContext.request.contextPath}/login" class="text-decoration-none text-muted">Login</a>
-        <a href="${pageContext.request.contextPath}/register" class="text-decoration-none text-muted">Register</a>
-        <a href="${pageContext.request.contextPath}/chat" class="text-decoration-none text-muted">Chat</a>
-        <a href="${pageContext.request.contextPath}/admin/dashboard" class="text-decoration-none text-muted">Admin</a>
+      <div class="d-flex flex-wrap gap-4">
+        <a href="${pageContext.request.contextPath}/login" class="footer-link">Sign In</a>
+        <a href="${pageContext.request.contextPath}/register" class="footer-link">Register</a>
+        <a href="${pageContext.request.contextPath}/chat" class="footer-link">Workspace</a>
+        <a href="${pageContext.request.contextPath}/admin/dashboard" class="footer-link">Admin</a>
       </div>
     </div>
   </footer>
 
-  <!-- Bootstrap 5.3 JS Bundle (for mobile navbar toggle) -->
+  <!-- Bootstrap 5.3 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<%-- <%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-    <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ConnectHub — Real-Time Messaging &amp; Governance</title>
-
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="${pageContext.request.contextPath}/css/style.css" />
-</head>
-<body>
- <!-- Top Navigation Header -->
-  <header class="site-header">
-    <a href="${pageContext.request.contextPath}/" class="brand-lockup">
-      <img src="${pageContext.request.contextPath}/images/logo.svg" alt="ConnectHub Logo" />
-      <span>ConnectHub</span>
-    </a>
-
-    <nav class="site-nav" aria-label="Primary Navigation">
-      <a href="${pageContext.request.contextPath}/chat" class="btn btn-secondary btn-sm">Chat Workspace</a>
-      <a href="${pageContext.request.contextPath}/login" class="btn btn-secondary btn-sm">Sign In</a>
-      <a href="${pageContext.request.contextPath}/register" class="btn btn-primary btn-sm">Get Started</a>
-    </nav>
-  </header>
-
-  <!-- Pastel Hero Section -->
-  <main class="hero-container">
-    <section class="aurora-card hero-copy">
-      <span class="badge badge-violet">Real-Time WebSocket + JWT RBAC</span>
-
-      <h1 class="hero-title">
-        Friendly, real-time team chat with <span class="hero-gradient-text">built-in governance.</span>
-      </h1>
-
-      <p class="hero-subtitle">
-        ConnectHub brings private messaging, group channels, instant read receipts, and role-based moderation together in one calm, responsive workspace.
-      </p>
-
-      <div class="hero-actions">
-        <a href="${pageContext.request.contextPath}/register" class="btn btn-primary">Create Free Account</a>
-        <a href="${pageContext.request.contextPath}/login" class="btn btn-secondary">Sign In to Workspace</a>
-      </div>
-
-      <div class="hero-feature-grid">
-        <article class="hero-feature-item">
-          <h3>WebSocket Messaging</h3>
-          <p>Instant private &amp; group delivery with live typing and read ticks.</p>
-        </article>
-        <article class="hero-feature-item">
-          <h3>JWT Role Security</h3>
-          <p>Scoped access for User, Admin, and Super Admin consoles.</p>
-        </article>
-        <article class="hero-feature-item">
-          <h3>Moderation &amp; Audit</h3>
-          <p>One-click user reporting, blocking, and immutable audit trails.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Preview Chat Card Illustration -->
-    <section class="aurora-card hero-preview-card" aria-label="ConnectHub Workspace Preview">
-      <div class="panel-title-row">
-        <div class="chat-peer">
-          <div class="avatar-wrap">
-            <img src="${pageContext.request.contextPath}/images/avatar-group-ds.svg" alt="Design Systems Group Avatar" />
-            <span class="status-dot online" title="Online"></span>
-          </div>
-          <div>
-            <div class="chat-peer-name">#design-systems</div>
-            <div class="chat-peer-status">12 members online &bull; WebSocket active</div>
-          </div>
-        </div>
-        <span class="badge badge-pink">Live Preview</span>
-      </div>
-
-      <img src="${pageContext.request.contextPath}/images/hero-preview.svg" alt="ConnectHub Chat Preview Illustration" style="border-radius: 18px; width: 100%;" />
-
-      <div class="msg-row received" style="max-width: 100%;">
-        <img class="msg-avatar-sm" src="${pageContext.request.contextPath}/images/avatar-maya.svg" alt="Maya Lin" />
-        <div class="msg-bubble">
-          <div>Spring Boot WebSocket endpoint is live! Ready for team messages.</div>
-          <div class="msg-meta"><span>09:40 AM</span></div>
-        </div>
-      </div>
-
-      <div class="msg-row sent" style="max-width: 100%;">
-        <div class="msg-bubble">
-          <div>Awesome! JWT authentication and read receipts are synced.</div>
-          <div class="msg-meta"><span>09:41 AM</span> <span>&#10003;&#10003;</span></div>
-        </div>
-      </div>
-
-      <div class="role-preview-links">
-        <a href="${pageContext.request.contextPath}/chat" class="btn btn-secondary btn-sm">Open User Chat</a>
-        <a href="${pageContext.request.contextPath}/admin/dashboard" class="btn btn-secondary btn-sm">Admin Dashboard</a>
-        <a href="${pageContext.request.contextPath}/super-admin/dashboard" class="btn btn-secondary btn-sm">Super Admin</a>
-      </div>
-    </section>
-  </main>
-
-</body>
-</html> --%>

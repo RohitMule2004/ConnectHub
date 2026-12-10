@@ -6,18 +6,21 @@
    ========================================================================== */
 
 :root {
-  --aurora-bg: #F8F7FF;
-  --aurora-surface: #FFFFFF;
-  --aurora-mesh: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 100%);
-  --aurora-violet: #7C3AED;
-  --aurora-violet-dark: #6D28D9;
-  --aurora-pink: #EC4899;
-  --aurora-gradient: linear-gradient(135deg, #7C3AED 0%, #EC4899 100%);
-  --aurora-ink: #1E1B4B;
-  --aurora-muted: #6D6A8A;
-  --aurora-border: rgba(124, 58, 237, 0.14);
-  --aurora-shadow: 0 10px 25px rgba(124, 58, 237, 0.08);
-  --aurora-shadow-lg: 0 18px 40px rgba(124, 58, 237, 0.12);
+  --aurora-bg: #09090B;
+  --aurora-surface: #111114;
+  --aurora-surface-elevated: #18181B;
+  --aurora-mesh: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(168, 85, 247, 0.06) 100%);
+  --aurora-violet: #6366F1;
+  --aurora-violet-dark: #4F46E5;
+  --aurora-pink: #A855F7;
+  --aurora-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  --aurora-ink: #FAFAFA;
+  --aurora-muted: #A1A1AA;
+  --aurora-subtle: #71717A;
+  --aurora-border: rgba(255, 255, 255, 0.08);
+  --aurora-border-strong: rgba(255, 255, 255, 0.14);
+  --aurora-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --aurora-shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.65);
 
   /* Semantic Status Colors */
   --status-online: #10B981;
@@ -25,8 +28,8 @@
   --status-alert: #EF4444;
 
   /* Geometry */
-  --radius-card: 24px;
-  --radius-md: 18px;
+  --radius-card: 20px;
+  --radius-md: 14px;
   --radius-pill: 999px;
 }
 
@@ -44,16 +47,22 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   color: var(--aurora-ink);
   background-color: var(--aurora-bg);
   background-image:
-    radial-gradient(circle at 12% 10%, rgba(167, 139, 250, 0.22), transparent 42%),
-    radial-gradient(circle at 88% 18%, rgba(244, 114, 182, 0.18), transparent 40%),
-    radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.10), transparent 45%);
+    radial-gradient(circle at 15% 10%, rgba(99, 102, 241, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.08), transparent 40%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
+  color-scheme: dark;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }
 
 a {
@@ -129,37 +138,39 @@ textarea {
 }
 
 .btn-primary {
-  background: var(--aurora-gradient);
+  background: var(--aurora-violet);
   color: #FFFFFF;
-  box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.28);
 }
 
 .btn-primary:hover {
+  background: var(--aurora-violet-dark);
   color: #FFFFFF;
-  box-shadow: 0 12px 26px rgba(124, 58, 237, 0.34);
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.36);
 }
 
 .btn-secondary {
-  background: #FFFFFF;
+  background: var(--aurora-surface-elevated);
   color: var(--aurora-ink);
   border-color: var(--aurora-border);
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.06);
+  box-shadow: none;
 }
 
 .btn-secondary:hover {
-  background: #F5F3FF;
-  color: var(--aurora-violet);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--aurora-ink);
+  border-color: var(--aurora-border-strong);
 }
 
 .btn-danger-soft {
-  background: #FEF2F2;
-  color: var(--status-alert);
+  background: rgba(239, 68, 68, 0.12);
+  color: #F87171;
   border-color: rgba(239, 68, 68, 0.24);
 }
 
 .btn-danger-soft:hover {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: rgba(239, 68, 68, 0.2);
+  color: #FCA5A5;
 }
 
 .btn-sm {
@@ -179,40 +190,45 @@ textarea {
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 .badge-violet {
-  background: #EDE9FE;
-  color: var(--aurora-violet);
+  background: rgba(99, 102, 241, 0.14);
+  color: #A5B4FC;
+  border: 1px solid rgba(99, 102, 241, 0.25);
 }
 
 .badge-pink {
-  background: #FCE7F3;
-  color: #BE185D;
+  background: rgba(168, 85, 247, 0.14);
+  color: #D8B4FE;
+  border: 1px solid rgba(168, 85, 247, 0.25);
 }
 
 .badge-online {
-  background: #ECFDF5;
-  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+  color: #6EE7B7;
+  border: 1px solid rgba(16, 185, 129, 0.25);
 }
 
 .badge-pending {
-  background: #FFFBEB;
-  color: #B45309;
+  background: rgba(245, 158, 11, 0.14);
+  color: #FCD34D;
+  border: 1px solid rgba(245, 158, 11, 0.25);
 }
 
 .badge-alert {
-  background: #FEF2F2;
-  color: #DC2626;
+  background: rgba(239, 68, 68, 0.14);
+  color: #FCA5A5;
+  border: 1px solid rgba(239, 68, 68, 0.25);
 }
 
 .status-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  border: 2px solid #FFFFFF;
+  border: 2px solid var(--aurora-surface);
   display: inline-block;
 }
 
@@ -226,31 +242,35 @@ textarea {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .form-label {
   font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--aurora-ink);
+  font-weight: 600;
+  color: var(--aurora-muted);
 }
 
 .form-input {
   width: 100%;
-  padding: 12px 18px;
-  border-radius: var(--radius-pill);
+  padding: 11px 16px;
+  border-radius: 12px;
   border: 1px solid var(--aurora-border);
-  background: #F8F7FF;
+  background: #09090B;
   color: var(--aurora-ink);
   font-size: 0.92rem;
   outline: none;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
 }
 
+.form-input::placeholder {
+  color: var(--aurora-subtle);
+}
+
 .form-input:focus {
-  background: #FFFFFF;
+  background: #0E0E12;
   border-color: var(--aurora-violet);
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
 }
 
 
@@ -345,33 +365,34 @@ textarea {
   color: var(--aurora-muted);
 }
 
-/* ---------- Auth Pages (login.html & register.html) ---------- */
+/* ---------- Auth Pages (login.jsp & register.jsp) ---------- */
 .auth-page {
-  min-height: 100vh;
-  padding: 24px 16px;
+  flex: 1;
+  padding: 40px 16px 32px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 24px;
 }
 
 .auth-card {
   width: 100%;
-  max-width: 440px;
-  padding: 28px 22px;
+  max-width: 420px;
+  padding: 32px 26px;
 }
 
 .auth-header {
   text-align: center;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .auth-header h1 {
-  margin: 12px 0 6px;
+  margin: 14px 0 6px;
   font-size: 1.5rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--aurora-ink);
 }
 
 .auth-header p {
@@ -391,8 +412,8 @@ textarea {
 }
 
 .auth-footer-links {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 20px;
+  padding-top: 18px;
   border-top: 1px solid var(--aurora-border);
   text-align: center;
   font-size: 0.84rem;
@@ -404,7 +425,75 @@ textarea {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 14px;
+}
+
+.error-message {
+  background: rgba(239, 68, 68, 0.12);
+  color: #FCA5A5;
+  padding: 11px 14px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  margin-bottom: 16px;
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+/* ---------- Minimalist Dark Footer ---------- */
+.site-footer {
+  margin-top: auto;
+  border-top: 1px solid var(--aurora-border);
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(12px);
+  padding: 20px 16px;
+}
+
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .site-footer-inner {
+    flex-direction: row;
+    text-align: left;
+  }
+}
+
+.site-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--aurora-muted);
+}
+
+.site-footer-brand strong {
+  color: var(--aurora-ink);
+  font-weight: 600;
+}
+
+.site-footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  font-size: 0.82rem;
+}
+
+.site-footer-links a {
+  color: var(--aurora-muted);
+  font-weight: 500;
+}
+
+.site-footer-links a:hover {
+  color: var(--aurora-ink);
 }
 
 /* ---------- Workspace App Shell (chat.html, admin.html, super-admin.html) ---------- */
